@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ten days of wind</title>
+<meta name="description" content="A 10-day GraphCast wind forecast on a globe you can turn, checked against the real weather.">
+<meta property="og:title" content="Ten days of wind">
+<meta property="og:image" content="https://ibaadgeo.github.io/wind-forecast/globe.png">
+<style>
+:root{color-scheme:dark;--bg:#07111d;--ink:#eaf2f5;--muted:#93a7b3;--line:#22364a;--accent:#f3d35b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+main{min-height:100vh;min-height:100svh;display:grid;grid-template:1fr auto/minmax(260px,340px) minmax(0,1fr);gap:0 32px;padding:32px clamp(16px,4vw,56px) 24px}
+.text{align-self:center}
+h1{font-size:clamp(32px,4vw,48px);line-height:1.05;margin:0 0 14px;letter-spacing:-.02em}
+p{margin:0 0 14px;color:var(--muted)}
+#when{font-size:22px;color:var(--ink);font-weight:600;margin:26px 0 0;font-variant-numeric:tabular-nums}
+#lead,#probe{margin:2px 0 0;font-variant-numeric:tabular-nums}
+#probe{min-height:3em;margin-top:12px}
+.ramp{height:10px;border-radius:5px;margin-top:18px}
+.ticks{position:relative;height:20px;font-size:13px;color:var(--muted);margin-top:4px}
+.ticks span{position:absolute;transform:translateX(-50%)}
+.ticks span:first-child{transform:none}
+.ticks span:last-child{right:0;transform:none}
+#globe{width:100%;height:calc(100svh - 130px);min-height:320px;display:block;cursor:grab;touch-action:pan-y;border-radius:12px}
+#globe:active{cursor:grabbing}
+.bar{grid-column:1/-1;display:flex;gap:18px;align-items:center;padding-top:12px}
+button{font:600 16px/1 "Segoe UI",system-ui,sans-serif;min-width:92px;height:44px;border-radius:22px;border:0;background:var(--accent);color:#1b1a08;cursor:pointer}
+input{flex:1;height:44px;accent-color:var(--accent);cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+section{padding:40px clamp(16px,4vw,56px) 56px;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(260px,340px) minmax(0,900px);gap:32px;align-items:center}
+h2{font-size:26px;line-height:1.15;margin:0 0 12px}
+img{width:100%;height:auto;display:block}
+small{font-size:13px;color:var(--muted);display:block}
+a{color:var(--ink)}
+@media(max-width:800px){main,section{display:block}#globe{height:min(92vw,60svh)}#when{margin-top:12px}}
+</style>
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>Ten days of wind</h1>
+    <p>DeepMind's GraphCast was given the weather at two moments on the 1st of January 2022. It predicted the rest.</p>
+    <div id="when"></div>
+    <p id="lead"></p>
+    <div class="ramp" id="ramp"></div>
+    <div class="ticks"><span>0</span><span style="left:20%">5</span><span style="left:40%">10</span><span style="left:60%">15</span><span style="left:80%">20</span><span>25+ m/s</span></div>
+    <p id="probe"></p>
+  </div>
+  <canvas id="globe" tabindex="0" role="img" aria-label="Globe showing forecast wind speed by colour and wind direction by moving white trails. Use the arrow keys to turn it."></canvas>
+  <div class="bar">
+    <button id="play">Pause</button>
+    <input id="time" type="range" min="0" max="40" step="0.01" value="0" aria-label="Hours ahead">
+  </div>
+</main>
+<section>
+  <div>
+    <h2>How far can you trust it?</h2>
+    <p>Each 6-hour prediction is fed back in to make the next one, so mistakes build up. The chart shows the typical error against the real ERA5 wind, worldwide.</p>
+    <p>Wind has an east-west and a north-south part. The error is the RMSE of those parts, so it counts wrong direction as well as wrong speed.</p>
+    <small>One forecast from one start date. Wind is 10 m above the surface on a 1° grid, blended between 6-hour steps. Trails run 4 times faster than the wind would at this playback speed.</small>
+    <small style="margin-top:12px">Model: <a href="https://arxiv.org/abs/2212.12794">GraphCast</a>, Google DeepMind. Weather: ERA5, ECMWF; contains modified Copernicus Climate Change Service information. Coastlines: Natural Earth. Inspired by <a href="https://earth.nullschool.net/">earth.nullschool.net</a>. Code by Ibaad Sidik <a href="https://github.com/IbaadGEO/wind-forecast">on GitHub</a>.</small>
+  </div>
+  <picture><source media="(max-width:800px)" srcset="wind_error_small.png"><img src="wind_error.png" alt="Line chart of wind error over ten days for GraphCast and for assuming no change."></picture>
+</section>
+<script src="wind-data.js"></script>
+<script>
+{
+const NLAT = 181, NLON = 360, CELLS = NLAT * NLON, LAST = 40, RAD = Math.PI / 180, R_EARTH = 6.371e6;
+const HOURS_PER_SEC = 6, TRAIL_BOOST = 4, MAX_SPEED = 25, COUNT = 4000, TAIL = 14;
+const $ = id => document.getElementById(id);
+const wind = Int8Array.from(atob(DATA.wind), c => c.charCodeAt(0));
+const canvas = $('globe'), ctx = canvas.getContext('2d');
+const small = document.createElement('canvas'), sctx = small.getContext('2d');
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Colour scale: gets steadily lighter with speed, so it also reads without hue.
+const STOPS = ['#0c1c3c', '#134a72', '#17807f', '#5cb573', '#f3d35b'];
+$('ramp').style.background = `linear-gradient(90deg,${STOPS})`;
+const lut = new Uint32Array(256).map((_, i) => {
+  const p = i / 255 * (STOPS.length - 1), k = Math.min(p | 0, STOPS.length - 2), f = p - k;
+  const ch = (s, j) => parseInt(s.slice(1 + 2 * j, 3 + 2 * j), 16);
+  const [r, g, b] = [0, 1, 2].map(j => Math.round(ch(STOPS[k], j) * (1 - f) + ch(STOPS[k + 1], j) * f));
+  return (255 << 24 | b << 16 | g << 8 | r) >>> 0;
+});
+
+let time = 0, playing = !still, lon0 = -30, lat0 = 25, pointer = null, dragging = null, lastTouch = -1e9;
+let W, H, R, dpr, px, image, pixels, rowOf, dlonOf, mappedLat = null;
+
+// Wind now, blended between the two nearest 6-hour steps.
+const U = new Float32Array(CELLS), V = new Float32Array(CELLS), S = new Float32Array(CELLS);
+let blended = -1;
+function blend() {
+  if (blended === time) return;
+  blended = time;
+  const a = Math.min(time | 0, LAST - 1), f = time - a, s = DATA.scale, o = a * CELLS, vo = (LAST + 1) * CELLS + o;
+  for (let i = 0; i < CELLS; i++) {
+    U[i] = s * (wind[o + i] * (1 - f) + wind[o + CELLS + i] * f);
+    V[i] = s * (wind[vo + i] * (1 - f) + wind[vo + CELLS + i] * f);
+    S[i] = Math.hypot(U[i], V[i]);
+  }
+}
+// Bilinear lookup. row = lat + 90, lon wraps at 360.
+function sample(A, row, lon) {
+  while (lon < 0) lon += 360;
+  while (lon >= 360) lon -= 360;
+  const y = Math.min(row | 0, NLAT - 2), x = lon | 0, fy = row - y, fx = lon - x, x1 = x === NLON - 1 ? 0 : x + 1, r = y * NLON;
+  return (A[r + x] * (1 - fx) + A[r + x1] * fx) * (1 - fy) + (A[r + NLON + x] * (1 - fx) + A[r + NLON + x1] * fx) * fy;
+}
+
+// Orthographic view: x right, y up, z towards the viewer, all in globe radii.
+function toLonLat(x, y) {
+  const z = Math.sqrt(Math.max(0, 1 - x * x - y * y)), s = Math.sin(lat0 * RAD), c = Math.cos(lat0 * RAD);
+  return [lon0 + Math.atan2(x, z * c - y * s) / RAD, Math.asin(Math.max(-1, Math.min(1, y * c + z * s))) / RAD];
+}
+const unit = (lon, lat) => [Math.cos(lat * RAD) * Math.sin(lon * RAD), Math.sin(lat * RAD), Math.cos(lat * RAD) * Math.cos(lon * RAD)];
+let m;
+function setView() {
+  const a = lon0 * RAD, b = lat0 * RAD, sa = Math.sin(a), ca = Math.cos(a), sb = Math.sin(b), cb = Math.cos(b);
+  m = [ca, 0, -sa, -sb * sa, cb, -sb * ca, cb * sa, sb, cb * ca];
+}
+
+const coast = DATA.coast.map(line => Float32Array.from(line.flatMap(([lon, lat]) => unit(lon, lat))));
+
+// Each particle keeps its recent path as points on the sphere, so trails stay put when the globe turns.
+const pLon = new Float32Array(COUNT), pLat = new Float32Array(COUNT), life = new Float32Array(COUNT);
+const path = new Float32Array(COUNT * TAIL * 3);
+let head = 0, sinceStep = 0;
+function spawn(i) {
+  pLon[i] = Math.random() * 360; pLat[i] = Math.asin(2 * Math.random() - 1) / RAD; life[i] = 1 + Math.random() * 3;
+  const p = unit(pLon[i], pLat[i]);
+  for (let k = 0; k < TAIL; k++) path.set(p, (i * TAIL + k) * 3);
+}
+for (let i = 0; i < COUNT; i++) spawn(i);
+function moveParticles(dt) {
+  if ((sinceStep += dt) > .05) { sinceStep = 0; head = (head + 1) % TAIL; }   // 20 trail points a second at any frame rate
+  const k = dt * HOURS_PER_SEC * 3600 * TRAIL_BOOST / R_EARTH / RAD;   // degrees of arc per m/s
+  for (let i = 0; i < COUNT; i++) {
+    if ((life[i] -= dt) < 0 || Math.abs(pLat[i]) > 88.5) { spawn(i); continue; }
+    const row = pLat[i] + 90, u = sample(U, row, pLon[i]), v = sample(V, row, pLon[i]);
+    pLon[i] += u * k / Math.cos(pLat[i] * RAD); pLat[i] += v * k;
+    path.set(unit(pLon[i], pLat[i]), (i * TAIL + head) * 3);
+  }
+}
+
+function resize() {
+  dpr = Math.min(devicePixelRatio || 1, 2);
+  W = canvas.clientWidth; H = canvas.clientHeight; R = Math.min(W, H) / 2 - 8;
+  canvas.width = W * dpr; canvas.height = H * dpr;
+  px = Math.round(Math.min(2 * R, 360));
+  small.width = small.height = px;
+  image = sctx.createImageData(px, px); pixels = new Uint32Array(image.data.buffer);
+  rowOf = new Float32Array(px * px); dlonOf = new Float32Array(px * px); mappedLat = null;
+}
+// Where each pixel sits on Earth. Only the tilt changes this; spinning just shifts the longitude.
+function mapPixels() {
+  if (mappedLat === lat0) return;
+  mappedLat = lat0;
+  for (let j = 0, i = 0; j < px; j++) for (let k = 0; k < px; k++, i++) {
+    let x = (k + .5) / px * 2 - 1, y = 1 - (j + .5) / px * 2, r = Math.hypot(x, y);
+    if (r > 1.03) { rowOf[i] = -1; continue; }
+    if (r > 1) { x /= r; y /= r; }
+    const [lon, lat] = toLonLat(x, y);
+    rowOf[i] = lat + 90; dlonOf[i] = lon - lon0;
+  }
+}
+
+function draw() {
+  blend(); mapPixels(); setView();
+  for (let i = 0; i < pixels.length; i++) if (rowOf[i] >= 0)
+    pixels[i] = lut[Math.min(255, sample(S, rowOf[i], dlonOf[i] + lon0) / MAX_SPEED * 255) | 0];
+  sctx.putImageData(image, 0, 0);
+
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H); ctx.translate(W / 2, H / 2);
+  ctx.save(); ctx.beginPath(); ctx.arc(0, 0, R, 0, 7); ctx.clip();
+  ctx.drawImage(small, -R, -R, 2 * R, 2 * R);
+
+  const [a, , c, d, e, f, g, h, l] = m;
+  ctx.beginPath();
+  for (const line of coast) for (let i = 0, on = false; i < line.length; i += 3) {
+    const x = line[i], y = line[i + 1], z = line[i + 2];
+    if (g * x + h * y + l * z < 0) { on = false; continue; }
+    const X = (a * x + c * z) * R, Y = -(d * x + e * y + f * z) * R;
+    on ? ctx.lineTo(X, Y) : ctx.moveTo(X, Y); on = true;
+  }
+  ctx.strokeStyle = 'rgba(170,200,215,.5)'; ctx.lineWidth = 1; ctx.stroke();
+
+  ctx.lineWidth = 1.1;
+  const BANDS = 4, seg = TAIL - 1;
+  for (let b = 0; b < BANDS; b++) {            // older parts of each trail are fainter
+    ctx.strokeStyle = `rgba(255,255,255,${.12 + .2 * b})`;
+    const from = Math.floor(seg * b / BANDS), to = Math.floor(seg * (b + 1) / BANDS);
+    for (let i = 0; i < COUNT; i++) {
+      if (i % 100 === 0) { ctx.stroke(); ctx.beginPath(); }     // many short paths draw far faster than one huge one
+      for (let s = from, on = false; s <= to; s++) {
+        const q = (i * TAIL + (head + 1 + s) % TAIL) * 3, x = path[q], y = path[q + 1], z = path[q + 2];
+        if (g * x + h * y + l * z < 0.05) { on = false; continue; }
+        const X = (a * x + c * z) * R, Y = -(d * x + e * y + f * z) * R;
+        on ? ctx.lineTo(X, Y) : ctx.moveTo(X, Y); on = true;
+      }
+    }
+    ctx.stroke(); ctx.beginPath();
+  }
+  const shade = ctx.createRadialGradient(-R * .25, -R * .3, R * .3, 0, 0, R);
+  shade.addColorStop(0, 'rgba(0,0,0,0)'); shade.addColorStop(1, 'rgba(2,6,14,.25)');
+  ctx.fillStyle = shade; ctx.fillRect(-R, -R, 2 * R, 2 * R); ctx.restore();
+}
+
+const ordinal = n => n + (n % 10 === 1 && n !== 11 ? 'st' : n % 10 === 2 && n !== 12 ? 'nd' : n % 10 === 3 && n !== 13 ? 'rd' : 'th');
+function labels() {
+  const hours = time * 6, when = new Date(Date.parse(DATA.start) + Math.floor(hours) * 36e5), k = Math.min(time | 0, LAST - 1);
+  const err = DATA.error[k] + (DATA.error[k + 1] - DATA.error[k]) * (time - k);
+  $('when').textContent = `${ordinal(when.getUTCDate())} of January, ${String(when.getUTCHours()).padStart(2, '0')}:00 UTC`;
+  $('lead').textContent = hours < 1 ? 'Real starting weather' : `${Math.floor(hours)} hour${hours < 2 ? '' : 's'} ahead, error ${err.toFixed(1)} m/s per wind component`;
+  $('time').value = time;
+  $('time').setAttribute('aria-valuetext', `${Math.floor(hours)} hours ahead`);
+  $('play').textContent = playing ? 'Pause' : 'Play';
+  const w = pointer && !dragging && windAt(pointer);
+  $('probe').textContent = !w ? 'Drag to turn the globe. Point at it or tap it to read the wind.' : `${Math.abs(w.lat).toFixed(0)}°${w.lat < 0 ? 'S' : 'N'} ${Math.abs(w.lon).toFixed(0)}°${w.lon < 0 ? 'W' : 'E'}: ${w.speed.toFixed(1)} m/s from the ${w.from}`;
+}
+function windAt([X, Y]) {
+  const x = (X - W / 2) / R, y = (H / 2 - Y) / R;
+  if (x * x + y * y > 1) return null;
+  let [lon, lat] = toLonLat(x, y);
+  lon = ((lon + 180) % 360 + 360) % 360 - 180;
+  const u = sample(U, lat + 90, lon), v = sample(V, lat + 90, lon);
+  const from = ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'][Math.round((Math.atan2(-u, -v) / RAD + 360) / 45) % 8];
+  return { lon, lat, u, v, speed: Math.hypot(u, v), from };
+}
+
+const at = e => { const b = canvas.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
+const turn = (dx, dy) => { lon0 = (lon0 + dx) % 360; lat0 = Math.max(-85, Math.min(85, lat0 + dy)); lastTouch = performance.now(); };
+canvas.onpointerdown = e => { dragging = pointer = at(e); canvas.setPointerCapture(e.pointerId); };
+canvas.onpointermove = e => {
+  pointer = at(e);
+  if (dragging) { turn(-(pointer[0] - dragging[0]) / R / RAD, (pointer[1] - dragging[1]) / R / RAD); dragging = pointer; }
+};
+canvas.onpointerup = canvas.onpointercancel = () => { dragging = null; };
+canvas.onpointerleave = e => { if (e.pointerType === 'mouse') pointer = null; };   // a tap keeps its reading
+canvas.onkeydown = e => {
+  const step = { ArrowLeft: [-6, 0], ArrowRight: [6, 0], ArrowUp: [0, 6], ArrowDown: [0, -6] }[e.key];
+  if (step) { e.preventDefault(); turn(...step); }
+};
+$('time').oninput = e => { time = +e.target.value; if (still) settle(); };
+$('play').onclick = () => { playing = !playing; if (playing && time >= LAST) time = 0; };
+
+// With reduced motion, draw finished trails for the current time instead of animating them.
+function settle() {
+  blend();
+  for (let i = 0; i < COUNT; i++) spawn(i);
+  for (let i = 0; i < TAIL; i++) moveParticles(.051);
+}
+
+const watcher = new ResizeObserver(resize);
+watcher.observe(canvas);
+resize();
+if (still) settle();
+let before = performance.now();
+function frame(now) {
+  const dt = Math.min((now - before) / 1000, .05);
+  before = now;
+  if (playing) {
+    time = Math.min(LAST, time + dt * HOURS_PER_SEC / 6);
+    if (time >= LAST) playing = false;
+    if (!still && !pointer && now - lastTouch > 3000) lon0 += dt * 3;   // slow spin until someone takes over
+  }
+  if (!still || playing) { blend(); moveParticles(dt); }
+  draw(); labels();
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>

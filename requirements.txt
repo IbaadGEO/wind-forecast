@@ -1,0 +1,10 @@
+# Python 3.11. Versions are pinned to match the GraphCast v0.1.1 release.
+graphcast @ https://github.com/google-deepmind/graphcast/archive/refs/tags/v0.1.1.zip
+numpy<2
+xarray==2024.11.0
+jax==0.4.30
+jaxlib==0.4.30
+netcdf4
+dm-haiku==0.0.12
+chex==0.1.86
+pandas==2.2.3
