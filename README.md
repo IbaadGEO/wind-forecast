@@ -68,9 +68,6 @@ Open `docs/index.html` in a browser.
 
 Model and weights: [GraphCast](https://github.com/google-deepmind/graphcast) by Google DeepMind, from [Lam et al., Learning skillful medium-range global weather forecasting](https://arxiv.org/abs/2212.12794). Weather: [ERA5](https://www.ecmwf.int/en/forecasts/dataset/ecmwf-reanalysis-v5), as supplied with GraphCast. Coastlines: [Natural Earth](https://www.naturalearthdata.com/). Globe inspired by [earth.nullschool.net](https://earth.nullschool.net/).
 
-## Notices
-
-
 ## Licence
 
 © 2026 [Ibaad Sidik](https://github.com/IbaadGEO). The code is available under the [MIT licence](LICENSE). The forecast in `docs/wind-data.js` was made with GraphCast weights and ERA5 data, and `docs/wind-era5.js` is ERA5 wind. Both sources are under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Natural Earth coastlines are in the public domain.

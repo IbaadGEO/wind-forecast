@@ -8,17 +8,16 @@
 <meta property="og:title" content="Ten days of wind">
 <meta property="og:image" content="https://ibaadgeo.github.io/wind-forecast/globe.png">
 <style>
-:root{color-scheme:dark;--bg:#07111d;--ink:#eaf2f5;--muted:#93a7b3;--line:#22364a;--accent:#f3d35b}
+:root{color-scheme:dark;--bg:#07111d;--ink:#eaf2f5;--muted:#93a7b3;--accent:#f3d35b}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif}
 main{min-height:100vh;min-height:100svh;display:grid;grid-template:1fr auto/minmax(260px,340px) minmax(0,1fr);gap:0 32px;padding:32px clamp(16px,4vw,56px) 24px}
 .text{align-self:center}
-h1{font-size:clamp(32px,4vw,48px);line-height:1.05;margin:0 0 14px;letter-spacing:-.02em}
+h1{font-size:clamp(32px,4vw,48px);line-height:1.05;margin:0 0 14px}
 p{margin:0 0 14px;color:var(--muted)}
-#when{font-size:22px;color:var(--ink);font-weight:600;margin:26px 0 0;font-variant-numeric:tabular-nums}
+#when{font-size:22px;color:var(--ink);font-weight:600;margin:18px 0 0;font-variant-numeric:tabular-nums}
 #lead,#probe{margin:2px 0 0;font-variant-numeric:tabular-nums}
-#lead,#probe{min-height:3em}
-#probe{margin-top:12px}
+#probe{min-height:3em;margin-top:12px}
 .ramp{height:10px;border-radius:5px;margin-top:18px}
 .ticks{position:relative;height:20px;font-size:13px;color:var(--muted);margin-top:4px}
 .ticks span{position:absolute;transform:translateX(-50%)}
@@ -29,18 +28,18 @@ p{margin:0 0 14px;color:var(--muted)}
 .bar{grid-column:1/-1;display:flex;gap:18px;align-items:center;padding-top:12px}
 button{font:600 16px/1 "Segoe UI",system-ui,sans-serif;min-width:92px;height:44px;border-radius:22px;border:0;background:var(--accent);color:#1b1a08;cursor:pointer}
 #time{flex:1;height:44px;accent-color:var(--accent);cursor:pointer}
-fieldset{display:flex;margin:0;padding:3px;border:1px solid #5c7486;border-radius:22px}
-fieldset label{position:relative;font-weight:600;line-height:36px;padding:0 16px;border-radius:18px;color:var(--ink);white-space:nowrap}
+fieldset{display:flex;margin:24px 0 0;padding:3px;border:1px solid #5c7486;border-radius:22px}
+fieldset label{position:relative;flex:1;text-align:center;font-weight:600;line-height:36px;padding:0 16px;border-radius:18px;color:var(--ink);white-space:nowrap}
 fieldset input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
 fieldset label:has(:checked){background:var(--ink);color:var(--bg)}
 fieldset label:has(:focus-visible){outline:2px solid var(--accent);outline-offset:3px}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-section{padding:40px clamp(16px,4vw,56px) 56px;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(260px,340px) minmax(0,900px);gap:32px;align-items:center}
+section{padding:40px clamp(16px,4vw,56px) 56px;display:grid;grid-template-columns:minmax(260px,340px) minmax(0,900px);gap:32px;align-items:center}
 h2{font-size:26px;line-height:1.15;margin:0 0 12px}
 img{width:100%;height:auto;display:block}
 small{font-size:13px;color:var(--muted);display:block}
 a{color:var(--ink)}
-@media(max-width:800px){main,section{display:block}#globe{height:min(92vw,60svh)}#when{margin-top:12px}.bar{flex-wrap:wrap;gap:8px 18px}fieldset{order:-1;flex:1 0 100%}fieldset label{flex:1;text-align:center}}
+@media(max-width:800px){main,section{display:block}#globe{height:min(92vw,60svh);margin-top:16px}picture{display:block;margin-top:32px}}
 </style>
 </head>
 <body>
@@ -48,6 +47,10 @@ a{color:var(--ink)}
   <div class="text">
     <h1>Ten days of wind</h1>
     <p>DeepMind's GraphCast was given the weather at two moments on the 1st of January 2022. It predicted the rest. Switch to the real wind to see what happened.</p>
+    <fieldset id="source" aria-label="Wind shown">
+      <label><input type="radio" name="source" value="forecast" checked autocomplete="off">Forecast</label>
+      <label><input type="radio" name="source" value="era5" autocomplete="off">Real (ERA5)</label>
+    </fieldset>
     <div id="when"></div>
     <p id="lead"></p>
     <div class="ramp" id="ramp"></div>
@@ -58,17 +61,13 @@ a{color:var(--ink)}
   <div class="bar">
     <button id="play">Pause</button>
     <input id="time" type="range" min="0" max="40" step="0.01" value="0" aria-label="Hours ahead">
-    <fieldset id="source" aria-label="Wind shown">
-      <label><input type="radio" name="source" value="forecast" checked autocomplete="off">Forecast</label>
-      <label><input type="radio" name="source" value="era5" autocomplete="off">Real (ERA5)</label>
-    </fieldset>
   </div>
 </main>
 <section>
   <div>
     <h2>How far can you trust it?</h2>
-    <p>Each 6-hour prediction is fed back in to make the next one, so mistakes build up. The chart shows the typical error against the real ERA5 wind, worldwide.</p>
-    <p>Wind has an east-west and a north-south part. The error is the RMSE of those parts, so it counts wrong direction as well as wrong speed.</p>
+    <p>Each 6-hour prediction is fed back in to make the next one, so its mistakes carry forward. The chart compares it with the real ERA5 wind, worldwide.</p>
+    <p>Typical error is the RMSE of the east-west and north-south parts of the wind, so it counts wrong direction as well as wrong speed.</p>
     <small>One forecast from one start date. Wind is 10 m above the surface on a 1° grid, blended between 6-hour steps. Trails run 4 times faster than the wind would at this playback speed.</small>
     <small style="margin-top:12px">Model: <a href="https://arxiv.org/abs/2212.12794">GraphCast</a>, Google DeepMind. Weather: ERA5, ECMWF; contains modified Copernicus Climate Change Service information. Coastlines: Natural Earth. Inspired by <a href="https://earth.nullschool.net/">earth.nullschool.net</a>. Code by Ibaad Sidik <a href="https://github.com/IbaadGEO/wind-forecast">on GitHub</a>.</small>
   </div>
@@ -224,7 +223,7 @@ function labels() {
   const hours = time * 6, when = new Date(Date.parse(DATA.start) + Math.floor(hours) * 36e5), k = Math.min(time | 0, LAST - 1);
   const err = DATA.error[k] + (DATA.error[k + 1] - DATA.error[k]) * (time - k);
   $('when').textContent = `${ordinal(when.getUTCDate())} of January, ${String(when.getUTCHours()).padStart(2, '0')}:00 UTC`;
-  $('lead').textContent = note || (hours < 1 ? 'Real starting weather' : shown === 'era5' ? `What really happened, ${Math.floor(hours)} hour${hours < 2 ? '' : 's'} after the start` : `${Math.floor(hours)} hour${hours < 2 ? '' : 's'} ahead, error ${err.toFixed(1)} m/s per wind component`);
+  $('lead').textContent = note || (hours < 1 ? 'Real starting weather' : shown === 'era5' ? `Real wind, ${Math.floor(hours)} hour${hours < 2 ? '' : 's'} after the start` : `${Math.floor(hours)} hour${hours < 2 ? '' : 's'} ahead, typical error ${err.toFixed(1)} m/s`);
   $('time').value = time;
   $('time').setAttribute('aria-valuetext', `${Math.floor(hours)} hours ahead`);
   $('play').textContent = playing ? 'Pause' : 'Play';
