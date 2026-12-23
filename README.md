@@ -70,9 +70,6 @@ Model and weights: [GraphCast](https://github.com/google-deepmind/graphcast) by 
 
 ## Notices
 
-A learning project, not for real weather decisions.
-
-Contains modified Copernicus Climate Change Service information. Neither the European Commission nor ECMWF is responsible for any use of it.
 
 ## Licence
 
