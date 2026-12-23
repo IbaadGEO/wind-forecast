@@ -12,7 +12,7 @@
 
 How far ahead can a trained AI model forecast the wind before it drifts from what really happened?
 
-I ran Google DeepMind's GraphCast from the weather at 00:00 and 06:00 UTC on the 1st of January 2022. It predicts the next 6 hours, then takes its own prediction as input, 40 times over. I compared each step with the real ERA5 wind and drew the forecast on a globe you can turn. I used DeepMind's trained weights and did no training myself.
+I ran Google DeepMind's GraphCast from the weather at 00:00 and 06:00 UTC on the 1st of January 2022. It predicts the next 6 hours, then takes its own prediction as input, 40 times over. I compared each step with the real ERA5 wind and drew both on a globe you can turn, with a switch between the forecast and the real wind. I used DeepMind's trained weights and did no training myself.
 
 ## Results
 
@@ -59,7 +59,7 @@ Then, with the environment's Python:
 ```
 python forecast.py       # about 15 minutes on a desktop CPU
 python evaluate.py       # error by lead time: results/wind_error.csv, docs/wind_error.png
-python export_globe.py   # docs/wind-data.js
+python export_globe.py   # docs/wind-data.js, docs/wind-era5.js
 ```
 
 Open `docs/index.html` in a browser.
@@ -76,4 +76,4 @@ Contains modified Copernicus Climate Change Service information. Neither the Eur
 
 ## Licence
 
-© 2026 [Ibaad Sidik](https://github.com/IbaadGEO). The code is available under the [MIT licence](LICENSE). The forecast in `docs/wind-data.js` was made with GraphCast weights and ERA5 data, both under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Natural Earth coastlines are in the public domain.
+© 2026 [Ibaad Sidik](https://github.com/IbaadGEO). The code is available under the [MIT licence](LICENSE). The forecast in `docs/wind-data.js` was made with GraphCast weights and ERA5 data, and `docs/wind-era5.js` is ERA5 wind. Both sources are under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Natural Earth coastlines are in the public domain.
