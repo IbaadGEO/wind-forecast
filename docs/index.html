@@ -82,7 +82,7 @@ a{color:var(--ink)}
     <p>GraphCast's peak wind stayed below 29 m/s from all five start dates, against 33 m/s in ERA5 and 46 m/s in the ECMWF analysis. HRES, ECMWF's physics-based forecast, peaked at 35 to 51 m/s.</p>
     <small>Maximum 10 m wind within 700 km of the storm centre, 3rd to 7th of January 2022.</small>
   </div>
-  <picture><source media="(max-width:800px)" srcset="storm_small.png"><img src="storm.png" loading="lazy" alt="Central pressure and maximum wind of the January 2022 storm in GraphCast and HRES, by start date. Both match the ERA5 pressure minimum of 932 hPa. GraphCast wind stays below 29 m/s; HRES reaches 35 to 51 m/s."></picture>
+  <picture><source media="(prefers-reduced-motion:reduce) and (max-width:800px)" srcset="storm_small.png"><source media="(prefers-reduced-motion:reduce)" srcset="storm.png"><source media="(max-width:800px)" srcset="storm_small.webp"><img src="storm.webp" loading="lazy" alt="Central pressure and maximum wind of the January 2022 storm in GraphCast and HRES, by start date. Both match the ERA5 pressure minimum of 932 hPa. GraphCast wind stays below 29 m/s; HRES reaches 35 to 51 m/s."></picture>
 </section>
 <section>
   <div>
@@ -91,7 +91,7 @@ a{color:var(--ink)}
     <p>GraphCast's RMSE passed climatology, the 1990 to 2019 average for the date, after 8 days. HRES passed it after 7.</p>
     <small>RMSE per wind component against ERA5, weighted by area. Shading is the range of the 12 forecasts. Persistence holds the initial wind constant. ERA5 initial states include later observations than HRES has, worth up to 5% of RMSE (Rasp et al., 2024).</small>
   </div>
-  <picture><source media="(max-width:800px)" srcset="wind_error_small.png"><img src="wind_error.png" loading="lazy" alt="Global wind RMSE by lead time. GraphCast rises from 0.9 m/s at day 1 to 4.5 at day 10, HRES from 1.2 to 4.7. Climatology is near 4 and persistence levels off near 5.5."></picture>
+  <picture><source media="(prefers-reduced-motion:reduce) and (max-width:800px)" srcset="wind_error_small.png"><source media="(prefers-reduced-motion:reduce)" srcset="wind_error.png"><source media="(max-width:800px)" srcset="wind_error_small.webp"><img src="wind_error.webp" loading="lazy" alt="Global wind RMSE by lead time. GraphCast rises from 0.9 m/s at day 1 to 4.5 at day 10, HRES from 1.2 to 4.7. Climatology is near 4 and persistence levels off near 5.5."></picture>
 </section>
 <section>
   <div>
@@ -100,7 +100,7 @@ a{color:var(--ink)}
     <p>GraphCast is trained on mean squared error, which favours smooth fields. Bonavita (2024) reports the same loss of small-scale energy in machine learning weather models.</p>
     <small>Same 12 forecasts, daily means.</small>
   </div>
-  <picture><source media="(max-width:800px)" srcset="gales_small.png"><img src="gales.png" loading="lazy" alt="Percentage of the globe with wind of 17.2 m/s or more. ERA5, HRES and the ECMWF analysis stay between 0.65 and 0.9. GraphCast falls from 0.77 to 0.33 by day 10."></picture>
+  <picture><source media="(prefers-reduced-motion:reduce) and (max-width:800px)" srcset="gales_small.png"><source media="(prefers-reduced-motion:reduce)" srcset="gales.png"><source media="(max-width:800px)" srcset="gales_small.webp"><img src="gales.webp" loading="lazy" alt="Percentage of the globe with wind of 17.2 m/s or more. ERA5, HRES and the ECMWF analysis stay between 0.65 and 0.9. GraphCast falls from 0.77 to 0.33 by day 10."></picture>
 </section>
 <footer>
   <p>Methods, regional and weather station results, and references: <a href="https://github.com/IbaadGEO/wind-forecast">github.com/IbaadGEO/wind-forecast</a></p>

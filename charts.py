@@ -1,8 +1,12 @@
-"""Draw the charts in docs/ from the tables in results/."""
+"""Draw the charts in docs/ from the tables in results/, as still PNGs and as animated WebPs."""
+import io
+
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+import numpy as np
 import pandas as pd
+from PIL import Image
 
 BG, INK, MUTED, GRID = "#07111d", "#eaf2f5", "#93a7b3", "#1c2b3a"
 COLOUR = {"GraphCast": "#338ced", "HRES": "#c9941a", "Climatology": "#199e70", "Persistence": "#e76624"}
@@ -19,20 +23,63 @@ def tidy(ax):
 
 
 def line(ax, x, y, colour, **kw):
-    ax.plot(x, y, color=colour, lw=2, solid_capstyle="round", **kw)
+    return ax.plot(x, y, color=colour, lw=2, solid_capstyle="round", **kw)[0]
 
 
-def save(fig, name):
+def save(fig, name, frames=60):
+    """Write the still chart, then an animation that draws every line along the time axis."""
+    axes = [(ax, *ax.get_xlim(), list(ax.lines), plt.Rectangle((0, 0), 1, 1)) for ax in fig.axes]
+    heads, cursors = [], []
+    for ax, lo, hi, lines, _ in axes:
+        cursors.append(ax.axvline(hi, color=MUTED, lw=1, alpha=0))
+        heads.append([ax.plot([], [], "o", color=l.get_color(), ms=7, mec=BG, mew=1.5, clip_on=False, zorder=6)[0] for l in lines])
+
+    def draw(share):
+        """Show the chart up to this share of the time axis."""
+        for (ax, lo, hi, lines, _), dots, cursor in zip(axes, heads, cursors):
+            now = lo + share * (hi - lo)
+            y0, y1 = ax.get_ylim()
+            clip = plt.Rectangle((lo, y0), max(now - lo, 1e-6), y1 - y0, transform=ax.transData)
+            for artist in lines + list(ax.collections):
+                artist.set_clip_path(clip)
+            for l, dot in zip(lines, dots):
+                x, y = l.get_xdata(orig=False), l.get_ydata(orig=False)
+                inside = x[0] <= now
+                dot.set_data([min(now, x[-1])] if inside else [], [np.interp(now, x, y)] if inside else [])
+            cursor.set_xdata([now, now])
+            cursor.set_alpha(.6 if share < 1 else 0)
+            if hasattr(ax, "names"):
+                place_names(ax, now)
+
+    def image(dpi):
+        buffer = io.BytesIO()
+        fig.savefig(buffer, dpi=dpi, facecolor=BG)
+        return Image.open(buffer).convert("RGB")
+
+    draw(1)
     fig.savefig(f"docs/{name}.png", dpi=170, facecolor=BG)
+    pictures = [image(130)]                       # the complete chart comes first, for viewers that show one frame
+    for k in range(frames + 1):
+        draw(k / frames)
+        pictures.append(image(130))
+    pictures[0].save(f"docs/{name}.webp", save_all=True, append_images=pictures[1:], loop=0, quality=80, method=4,
+                     duration=[3500] + [90] * frames + [2500])
     plt.close(fig)
 
 
-def end_labels(ax, ends, gap, x=10.2):
-    """Name each line at its right-hand end, nudged apart so the names never touch."""
+def end_labels(ax, names, gap, x=.2):
+    """Name each line at its leading end. names: [(line, text with an optional value)]."""
+    ax.names, ax.gap, ax.offset = [(l, text, ax.text(0, 0, "", va="center", color=INK)) for l, text in names], gap, x
+
+
+def place_names(ax, now):
+    """Move the names to the current time, nudged apart so they never touch."""
     last = -1e9
-    for y, text in sorted(ends):
-        last = max(y, last + gap)
-        ax.text(x, last, text, va="center", color=INK)
+    ends = sorted(((np.interp(now, l.get_xdata(orig=False), l.get_ydata(orig=False)), text, t) for l, text, t in ax.names),
+                  key=lambda e: e[0])
+    for y, text, t in ends:
+        last = max(y, last + ax.gap)
+        t.set(position=(now + ax.offset, last), text=text.format(y))
 
 
 def error_chart():
@@ -47,11 +94,9 @@ def error_chart():
             days = d.lead_hours / 24
             if f in ("GraphCast", "HRES"):
                 ax.fill_between(days, d.lowest_start, d.highest_start, color=colour, alpha=.18, lw=0)
-            line(ax, days, d.rmse, colour)
-            ax.plot(10, d.rmse.iloc[-1], "o", color=colour, ms=8, mec=BG, mew=2, clip_on=False, zorder=5)
-            ends.append((d.rmse.iloc[-1], f"{LABEL.get(f, f)}  {d.rmse.iloc[-1]:.1f}"))
+            ends.append((line(ax, days, d.rmse, colour), LABEL.get(f, f) + "  {:.1f}"))
         ax.set(xlim=(0, 10), ylim=(0, None), xticks=range(11), xlabel="Lead time (days)", ylabel="RMSE per wind component (m/s)")
-        end_labels(ax, ends, .33, x=10.35)
+        end_labels(ax, ends, .33, x=.35)
         tidy(ax)
         ax.set_title(title, loc="left", fontsize=14, weight="bold", pad=14)
         fig.subplots_adjust(left=left, right=right, top=.88, bottom=.13)
@@ -85,8 +130,7 @@ def gale_chart():
         fig, ax = plt.subplots(figsize=size)
         ends = []
         for f, (colour, dashes, label) in styles.items():
-            line(ax, t[f].index, t[f], colour, dashes=dashes or (None, None), label=label)
-            ends.append((t[f].iloc[-1], label))
+            ends.append((line(ax, t[f].index, t[f], colour, dashes=dashes or (None, None), label=label), label))
         ax.set(xlim=(0, 10), ylim=(0, 1), xticks=range(11), xlabel="Lead time (days)", ylabel="% of the globe")
         if name == "gales":
             end_labels(ax, ends, .06)

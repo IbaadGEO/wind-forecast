@@ -34,7 +34,10 @@ I ran GraphCast_small, the 1° version of Google DeepMind's machine learning wea
 
 The storm formed near the US Gulf coast on the 3rd of January 2022. Its central pressure fell 42 hPa in 24 hours on the 4th and 5th, and reached a minimum of 932 hPa between Greenland and Iceland at 06 UTC on the 6th. GraphCast and HRES forecasts were compared for start dates from the 1st to the 5th.
 
-<img src="docs/storm.png" alt="Central pressure and maximum wind of the storm in GraphCast and HRES, by start date. Both approach the ERA5 pressure minimum of 932 hPa. GraphCast maximum wind stays below 29 m/s; HRES reaches 35 to 51 m/s.">
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/storm.png">
+  <img src="docs/storm.webp" width="100%" alt="Central pressure and maximum wind of the storm in GraphCast and HRES, by start date. Both approach the ERA5 pressure minimum of 932 hPa. GraphCast maximum wind stays below 29 m/s; HRES reaches 35 to 51 m/s.">
+</picture>
 
 | Start date | GraphCast pressure | Track error | Peak wind | HRES pressure | Track error | Peak wind |
 |---|:---:|:---:|:---:|:---:|:---:|:---:|
@@ -56,7 +59,10 @@ Charlton-Perez et al. (2024) reported the same result for Storm Ciarán: machine
 
 Twelve 10-day forecasts were started at 00 UTC on the 15th of each month in 2022. GraphCast_small was trained on 1979 to 2015, so 2022 is outside its training period.
 
-<img src="docs/wind_error.png" alt="Global 10 m wind RMSE by lead time. GraphCast rises from 0.9 m/s at day 1 to 4.5 at day 10, HRES from 1.2 to 4.7. Climatology is near 4 and persistence levels off near 5.5.">
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/wind_error.png">
+  <img src="docs/wind_error.webp" width="100%" alt="Global 10 m wind RMSE by lead time. GraphCast rises from 0.9 m/s at day 1 to 4.5 at day 10, HRES from 1.2 to 4.7. Climatology is near 4 and persistence levels off near 5.5.">
+</picture>
 
 | Lead time (days) | GraphCast | HRES | Climatology | Persistence |
 |:---:|:---:|:---:|:---:|:---:|
@@ -70,13 +76,19 @@ Twelve 10-day forecasts were started at 00 UTC on the 15th of each month in 2022
 
 GraphCast's RMSE was 27% below HRES at day 1, 18% at day 5 and 4% at day 10. Two parts of the setup favour GraphCast. ERA5 initial states at 00 UTC include observations up to 9 hours later, against 3 hours for HRES, which is worth up to 5% of RMSE (Rasp et al., 2024) and could account for the whole difference at day 10. Scoring at single grid points also penalises HRES for small displacements of fine detail. Verifying HRES against ECMWF's own analysis barely changes its RMSE (1.14 m/s at day 1, 2.99 m/s at day 5).
 
-<img src="docs/regions.png" alt="Wind RMSE by region. At day 10 it reaches about 2 m/s in the tropics, 5 m/s in the northern mid-latitudes and 7 m/s in the southern mid-latitudes.">
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/regions.png">
+  <img src="docs/regions.webp" width="100%" alt="Wind RMSE by region. At day 10 it reaches about 2 m/s in the tropics, 5 m/s in the northern mid-latitudes and 7 m/s in the southern mid-latitudes.">
+</picture>
 
 RMSE grew fastest in the southern mid-latitudes, reaching 6.6 m/s at day 10. In the tropics GraphCast remained below climatology at day 10 (2.08 against 2.16 m/s).
 
 ## Strong wind
 
-<img src="docs/gales.png" alt="Percentage of the globe with wind of 17.2 m/s or more. ERA5, HRES and the ECMWF analysis stay between 0.65 and 0.9. GraphCast falls from 0.77 to 0.33 by day 10.">
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/gales.png">
+  <img src="docs/gales.webp" width="100%" alt="Percentage of the globe with wind of 17.2 m/s or more. ERA5, HRES and the ECMWF analysis stay between 0.65 and 0.9. GraphCast falls from 0.77 to 0.33 by day 10.">
+</picture>
 
 Averaged over the 10 days, wind of 17.2 m/s or more (gale force) covered 0.43% of the globe in GraphCast and 0.70% in ERA5. The deficit was 17% on day 1 and 50% on day 10. HRES covered 0.77%, against 0.81% in the ECMWF analysis.
 
@@ -86,7 +98,10 @@ GraphCast is trained on mean squared error, which favours smooth fields where th
 
 ERA5 is a model constrained by observations, so the forecasts were also compared with wind speed measured at 1,159 NOAA stations.
 
-<img src="docs/stations.png" alt="Left: wind speed RMSE at stations, rising from about 2.2 to 3 m/s for both forecasts, with GraphCast slightly lower. Right: bias for reports of 10 m/s or more, about -3 m/s in ERA5 and -6 m/s or more in both forecasts at day 10.">
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/stations.png">
+  <img src="docs/stations.webp" width="100%" alt="Left: wind speed RMSE at stations, rising from about 2.2 to 3 m/s for both forecasts, with GraphCast slightly lower. Right: bias for reports of 10 m/s or more, about -3 m/s in ERA5 and -6 m/s or more in both forecasts at day 10.">
+</picture>
 
 GraphCast had a lower RMSE than HRES at every lead time, by 0.12 m/s at day 1 and 0.05 m/s at day 10. At day 1 it matched ERA5 (2.18 m/s). For station reports of 10 m/s or more, ERA5 was about 3 m/s too low on average. By day 10 the bias was -6.5 m/s in GraphCast and -6.0 m/s in HRES.
 
