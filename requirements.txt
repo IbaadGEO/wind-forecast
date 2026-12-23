@@ -8,3 +8,8 @@ netcdf4
 dm-haiku==0.0.12
 chex==0.1.86
 pandas==2.2.3
+zarr==2.18.7
+numcodecs==0.15.2
+aiohttp==3.14.5
+requests==2.34.2
+matplotlib==3.11.2

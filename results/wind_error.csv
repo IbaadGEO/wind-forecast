@@ -1,42 +1,821 @@
-lead_hours,graphcast_rmse,no_change_rmse
-0,0.0,0.0
-6,0.647,2.362
-12,0.746,3.329
-18,0.889,3.837
-24,0.924,4.158
-30,1.035,4.472
-36,1.094,4.675
-42,1.184,4.831
-48,1.228,4.999
-54,1.327,5.215
-60,1.427,5.308
-66,1.518,5.329
-72,1.607,5.336
-78,1.717,5.418
-84,1.822,5.478
-90,1.963,5.483
-96,2.047,5.449
-102,2.173,5.528
-108,2.219,5.546
-114,2.283,5.504
-120,2.372,5.539
-126,2.539,5.641
-132,2.667,5.712
-138,2.786,5.682
-144,2.942,5.574
-150,3.152,5.466
-156,3.275,5.448
-162,3.447,5.492
-168,3.589,5.545
-174,3.741,5.557
-180,3.833,5.577
-186,3.863,5.57
-192,3.903,5.58
-198,3.983,5.636
-204,4.055,5.684
-210,4.089,5.621
-216,4.143,5.599
-222,4.215,5.726
-228,4.273,5.887
-234,4.346,5.959
-240,4.434,6.076
+region,forecast,lead_hours,rmse,lowest_start,highest_start
+Global,Climatology,0,4.061,3.829,4.264
+Global,Climatology,6,4.083,3.807,4.266
+Global,Climatology,12,4.065,3.754,4.23
+Global,Climatology,18,4.068,3.781,4.231
+Global,Climatology,24,4.023,3.776,4.211
+Global,Climatology,30,4.035,3.79,4.254
+Global,Climatology,36,4.02,3.81,4.25
+Global,Climatology,42,4.031,3.793,4.256
+Global,Climatology,48,4.004,3.773,4.201
+Global,Climatology,54,4.027,3.815,4.195
+Global,Climatology,60,4.01,3.84,4.167
+Global,Climatology,66,4.024,3.874,4.185
+Global,Climatology,72,4.003,3.858,4.217
+Global,Climatology,78,4.028,3.852,4.276
+Global,Climatology,84,4.0,3.807,4.232
+Global,Climatology,90,4.004,3.797,4.241
+Global,Climatology,96,3.972,3.732,4.2
+Global,Climatology,102,3.987,3.765,4.217
+Global,Climatology,108,3.964,3.734,4.209
+Global,Climatology,114,3.982,3.755,4.225
+Global,Climatology,120,3.96,3.751,4.186
+Global,Climatology,126,3.987,3.787,4.206
+Global,Climatology,132,3.964,3.755,4.164
+Global,Climatology,138,3.966,3.752,4.13
+Global,Climatology,144,3.939,3.715,4.088
+Global,Climatology,150,3.958,3.735,4.109
+Global,Climatology,156,3.948,3.729,4.108
+Global,Climatology,162,3.96,3.754,4.129
+Global,Climatology,168,3.94,3.784,4.111
+Global,Climatology,174,3.964,3.818,4.132
+Global,Climatology,180,3.941,3.811,4.114
+Global,Climatology,186,3.949,3.84,4.11
+Global,Climatology,192,3.919,3.814,4.118
+Global,Climatology,198,3.949,3.803,4.177
+Global,Climatology,204,3.927,3.713,4.172
+Global,Climatology,210,3.938,3.717,4.2
+Global,Climatology,216,3.903,3.646,4.149
+Global,Climatology,222,3.922,3.653,4.136
+Global,Climatology,228,3.897,3.614,4.09
+Global,Climatology,234,3.905,3.641,4.092
+Global,Climatology,240,3.892,3.656,4.046
+Global,GraphCast,0,0.0,0.0,0.0
+Global,GraphCast,6,0.485,0.46,0.506
+Global,GraphCast,12,0.706,0.654,0.732
+Global,GraphCast,18,0.769,0.735,0.806
+Global,GraphCast,24,0.878,0.838,0.912
+Global,GraphCast,30,0.927,0.885,0.972
+Global,GraphCast,36,1.041,0.977,1.097
+Global,GraphCast,42,1.098,1.046,1.182
+Global,GraphCast,48,1.191,1.12,1.291
+Global,GraphCast,54,1.258,1.183,1.375
+Global,GraphCast,60,1.364,1.263,1.503
+Global,GraphCast,66,1.439,1.34,1.592
+Global,GraphCast,72,1.536,1.417,1.707
+Global,GraphCast,78,1.634,1.509,1.818
+Global,GraphCast,84,1.759,1.619,1.971
+Global,GraphCast,90,1.862,1.697,2.096
+Global,GraphCast,96,1.98,1.801,2.243
+Global,GraphCast,102,2.098,1.888,2.377
+Global,GraphCast,108,2.223,1.976,2.546
+Global,GraphCast,114,2.331,2.069,2.681
+Global,GraphCast,120,2.441,2.158,2.824
+Global,GraphCast,126,2.564,2.227,3.013
+Global,GraphCast,132,2.69,2.34,3.197
+Global,GraphCast,138,2.82,2.468,3.346
+Global,GraphCast,144,2.93,2.586,3.527
+Global,GraphCast,150,3.053,2.677,3.691
+Global,GraphCast,156,3.156,2.792,3.82
+Global,GraphCast,162,3.271,2.934,4.004
+Global,GraphCast,168,3.355,3.054,4.134
+Global,GraphCast,174,3.473,3.211,4.274
+Global,GraphCast,180,3.569,3.302,4.308
+Global,GraphCast,186,3.663,3.332,4.342
+Global,GraphCast,192,3.732,3.372,4.322
+Global,GraphCast,198,3.845,3.424,4.329
+Global,GraphCast,204,3.929,3.479,4.402
+Global,GraphCast,210,4.031,3.578,4.576
+Global,GraphCast,216,4.105,3.601,4.684
+Global,GraphCast,222,4.24,3.711,4.849
+Global,GraphCast,228,4.337,3.794,4.968
+Global,GraphCast,234,4.448,3.913,5.084
+Global,GraphCast,240,4.506,4.052,5.166
+Global,HRES,0,0.933,0.903,0.959
+Global,HRES,6,0.961,0.917,0.978
+Global,HRES,12,1.076,1.025,1.108
+Global,HRES,18,1.113,1.058,1.148
+Global,HRES,24,1.196,1.136,1.233
+Global,HRES,30,1.232,1.173,1.278
+Global,HRES,36,1.356,1.27,1.429
+Global,HRES,42,1.416,1.326,1.491
+Global,HRES,48,1.517,1.411,1.596
+Global,HRES,54,1.584,1.464,1.681
+Global,HRES,60,1.713,1.605,1.841
+Global,HRES,66,1.804,1.682,1.976
+Global,HRES,72,1.913,1.786,2.156
+Global,HRES,78,2.016,1.857,2.322
+Global,HRES,84,2.165,2.0,2.49
+Global,HRES,90,2.293,2.104,2.615
+Global,HRES,96,2.428,2.221,2.737
+Global,HRES,102,2.559,2.287,3.029
+Global,HRES,108,2.717,2.378,3.334
+Global,HRES,114,2.849,2.452,3.553
+Global,HRES,120,2.964,2.565,3.611
+Global,HRES,126,3.072,2.68,3.794
+Global,HRES,132,3.2,2.81,3.984
+Global,HRES,138,3.319,2.905,4.052
+Global,HRES,144,3.429,3.038,4.104
+Global,HRES,150,3.534,3.126,4.149
+Global,HRES,156,3.636,3.252,4.208
+Global,HRES,162,3.714,3.318,4.26
+Global,HRES,168,3.794,3.364,4.337
+Global,HRES,174,3.892,3.43,4.462
+Global,HRES,180,3.986,3.513,4.547
+Global,HRES,186,4.084,3.555,4.639
+Global,HRES,192,4.16,3.543,4.695
+Global,HRES,198,4.256,3.627,4.747
+Global,HRES,204,4.342,3.754,4.72
+Global,HRES,210,4.43,3.846,4.77
+Global,HRES,216,4.478,3.899,4.826
+Global,HRES,222,4.556,3.965,4.984
+Global,HRES,228,4.617,4.095,5.078
+Global,HRES,234,4.667,4.162,5.138
+Global,HRES,240,4.681,4.208,5.142
+Global,HRES vs own analysis,0,0.0,0.0,0.0
+Global,HRES vs own analysis,6,0.584,0.544,0.618
+Global,HRES vs own analysis,12,0.881,0.844,0.913
+Global,HRES vs own analysis,18,1.063,0.99,1.325
+Global,HRES vs own analysis,24,1.139,1.074,1.182
+Global,HRES vs own analysis,30,1.236,1.19,1.306
+Global,HRES vs own analysis,36,1.344,1.262,1.426
+Global,HRES vs own analysis,42,1.442,1.354,1.521
+Global,HRES vs own analysis,48,1.524,1.413,1.603
+Global,HRES vs own analysis,54,1.624,1.502,1.719
+Global,HRES vs own analysis,60,1.731,1.624,1.858
+Global,HRES vs own analysis,66,1.84,1.723,2.025
+Global,HRES vs own analysis,72,1.933,1.812,2.184
+Global,HRES vs own analysis,78,2.054,1.895,2.359
+Global,HRES vs own analysis,84,2.19,2.025,2.523
+Global,HRES vs own analysis,90,2.335,2.135,2.669
+Global,HRES vs own analysis,96,2.454,2.243,2.774
+Global,HRES vs own analysis,102,2.601,2.328,3.078
+Global,HRES vs own analysis,108,2.748,2.42,3.363
+Global,HRES vs own analysis,114,2.891,2.489,3.612
+Global,HRES vs own analysis,120,2.995,2.589,3.642
+Global,HRES vs own analysis,126,3.115,2.717,3.836
+Global,HRES vs own analysis,132,3.233,2.838,4.011
+Global,HRES vs own analysis,138,3.364,2.95,4.1
+Global,HRES vs own analysis,144,3.462,3.075,4.141
+Global,HRES vs own analysis,150,3.578,3.181,4.191
+Global,HRES vs own analysis,156,3.677,3.302,4.25
+Global,HRES vs own analysis,162,3.761,3.364,4.318
+Global,HRES vs own analysis,168,3.831,3.397,4.385
+Global,HRES vs own analysis,174,3.938,3.471,4.519
+Global,HRES vs own analysis,180,4.029,3.562,4.602
+Global,HRES vs own analysis,186,4.128,3.59,4.693
+Global,HRES vs own analysis,192,4.201,3.585,4.741
+Global,HRES vs own analysis,198,4.298,3.666,4.784
+Global,HRES vs own analysis,204,4.386,3.797,4.772
+Global,HRES vs own analysis,210,4.473,3.881,4.827
+Global,HRES vs own analysis,216,4.52,3.951,4.878
+Global,HRES vs own analysis,222,4.597,4.005,5.035
+Global,HRES vs own analysis,228,4.664,4.143,5.138
+Global,HRES vs own analysis,234,4.706,4.202,5.188
+Global,HRES vs own analysis,240,4.724,4.26,5.185
+Global,Persistence,0,0.0,0.0,0.0
+Global,Persistence,6,2.391,2.232,2.536
+Global,Persistence,12,3.466,3.257,3.68
+Global,Persistence,18,4.072,3.843,4.275
+Global,Persistence,24,4.421,4.097,4.637
+Global,Persistence,30,4.745,4.301,5.0
+Global,Persistence,36,4.947,4.422,5.254
+Global,Persistence,42,5.071,4.531,5.406
+Global,Persistence,48,5.144,4.69,5.483
+Global,Persistence,54,5.316,4.939,5.667
+Global,Persistence,60,5.423,5.074,5.742
+Global,Persistence,66,5.476,5.124,5.822
+Global,Persistence,72,5.459,5.082,5.767
+Global,Persistence,78,5.508,5.133,5.784
+Global,Persistence,84,5.511,5.162,5.838
+Global,Persistence,90,5.514,5.157,5.915
+Global,Persistence,96,5.513,5.165,5.874
+Global,Persistence,102,5.592,5.214,5.957
+Global,Persistence,108,5.621,5.223,5.994
+Global,Persistence,114,5.627,5.254,5.933
+Global,Persistence,120,5.597,5.258,5.912
+Global,Persistence,126,5.652,5.308,6.086
+Global,Persistence,132,5.649,5.284,6.145
+Global,Persistence,138,5.623,5.255,6.104
+Global,Persistence,144,5.553,5.218,5.908
+Global,Persistence,150,5.575,5.29,5.987
+Global,Persistence,156,5.568,5.234,5.99
+Global,Persistence,162,5.555,5.149,5.948
+Global,Persistence,168,5.515,5.12,5.864
+Global,Persistence,174,5.566,5.21,5.926
+Global,Persistence,180,5.571,5.16,5.928
+Global,Persistence,186,5.552,4.913,5.954
+Global,Persistence,192,5.502,4.805,5.94
+Global,Persistence,198,5.568,4.937,6.011
+Global,Persistence,204,5.594,5.049,6.085
+Global,Persistence,210,5.608,5.108,6.112
+Global,Persistence,216,5.564,5.055,6.048
+Global,Persistence,222,5.61,5.055,5.975
+Global,Persistence,228,5.6,5.135,5.926
+Global,Persistence,234,5.568,5.18,5.88
+Global,Persistence,240,5.516,5.183,5.841
+Northern mid-latitudes,Climatology,0,4.484,3.186,5.994
+Northern mid-latitudes,Climatology,6,4.54,3.202,5.908
+Northern mid-latitudes,Climatology,12,4.508,3.121,5.801
+Northern mid-latitudes,Climatology,18,4.465,3.018,5.685
+Northern mid-latitudes,Climatology,24,4.386,2.921,5.56
+Northern mid-latitudes,Climatology,30,4.379,2.926,5.378
+Northern mid-latitudes,Climatology,36,4.339,2.877,5.194
+Northern mid-latitudes,Climatology,42,4.304,2.89,5.116
+Northern mid-latitudes,Climatology,48,4.262,2.863,5.062
+Northern mid-latitudes,Climatology,54,4.308,2.949,5.077
+Northern mid-latitudes,Climatology,60,4.338,2.991,5.125
+Northern mid-latitudes,Climatology,66,4.382,3.002,5.328
+Northern mid-latitudes,Climatology,72,4.403,2.953,5.493
+Northern mid-latitudes,Climatology,78,4.498,3.007,5.624
+Northern mid-latitudes,Climatology,84,4.508,2.99,5.585
+Northern mid-latitudes,Climatology,90,4.488,2.945,5.5
+Northern mid-latitudes,Climatology,96,4.433,2.88,5.336
+Northern mid-latitudes,Climatology,102,4.441,3.024,5.306
+Northern mid-latitudes,Climatology,108,4.394,3.035,5.29
+Northern mid-latitudes,Climatology,114,4.379,3.077,5.241
+Northern mid-latitudes,Climatology,120,4.346,3.055,5.194
+Northern mid-latitudes,Climatology,126,4.406,3.169,5.308
+Northern mid-latitudes,Climatology,132,4.411,3.277,5.413
+Northern mid-latitudes,Climatology,138,4.381,3.289,5.389
+Northern mid-latitudes,Climatology,144,4.333,3.147,5.426
+Northern mid-latitudes,Climatology,150,4.362,3.183,5.385
+Northern mid-latitudes,Climatology,156,4.36,3.131,5.349
+Northern mid-latitudes,Climatology,162,4.346,3.085,5.344
+Northern mid-latitudes,Climatology,168,4.315,3.008,5.237
+Northern mid-latitudes,Climatology,174,4.363,3.084,5.313
+Northern mid-latitudes,Climatology,180,4.352,2.977,5.351
+Northern mid-latitudes,Climatology,186,4.326,2.902,5.447
+Northern mid-latitudes,Climatology,192,4.28,2.849,5.431
+Northern mid-latitudes,Climatology,198,4.328,2.949,5.496
+Northern mid-latitudes,Climatology,204,4.33,2.919,5.562
+Northern mid-latitudes,Climatology,210,4.313,2.966,5.523
+Northern mid-latitudes,Climatology,216,4.264,2.97,5.52
+Northern mid-latitudes,Climatology,222,4.292,3.071,5.451
+Northern mid-latitudes,Climatology,228,4.266,3.073,5.414
+Northern mid-latitudes,Climatology,234,4.242,3.065,5.403
+Northern mid-latitudes,Climatology,240,4.225,3.051,5.399
+Northern mid-latitudes,GraphCast,0,0.0,0.0,0.0
+Northern mid-latitudes,GraphCast,6,0.579,0.545,0.613
+Northern mid-latitudes,GraphCast,12,0.808,0.766,0.894
+Northern mid-latitudes,GraphCast,18,0.844,0.785,0.938
+Northern mid-latitudes,GraphCast,24,0.95,0.865,1.02
+Northern mid-latitudes,GraphCast,30,0.988,0.856,1.071
+Northern mid-latitudes,GraphCast,36,1.118,0.995,1.199
+Northern mid-latitudes,GraphCast,42,1.157,1.007,1.3
+Northern mid-latitudes,GraphCast,48,1.23,1.079,1.357
+Northern mid-latitudes,GraphCast,54,1.284,1.1,1.407
+Northern mid-latitudes,GraphCast,60,1.407,1.194,1.52
+Northern mid-latitudes,GraphCast,66,1.469,1.272,1.631
+Northern mid-latitudes,GraphCast,72,1.567,1.371,1.771
+Northern mid-latitudes,GraphCast,78,1.666,1.444,1.858
+Northern mid-latitudes,GraphCast,84,1.792,1.477,2.011
+Northern mid-latitudes,GraphCast,90,1.881,1.505,2.153
+Northern mid-latitudes,GraphCast,96,2.014,1.589,2.535
+Northern mid-latitudes,GraphCast,102,2.188,1.729,2.959
+Northern mid-latitudes,GraphCast,108,2.331,1.846,3.308
+Northern mid-latitudes,GraphCast,114,2.408,1.915,3.432
+Northern mid-latitudes,GraphCast,120,2.512,2.04,3.447
+Northern mid-latitudes,GraphCast,126,2.685,2.255,3.512
+Northern mid-latitudes,GraphCast,132,2.823,2.268,3.535
+Northern mid-latitudes,GraphCast,138,2.938,2.268,3.698
+Northern mid-latitudes,GraphCast,144,3.038,2.431,3.831
+Northern mid-latitudes,GraphCast,150,3.22,2.481,3.899
+Northern mid-latitudes,GraphCast,156,3.379,2.564,4.087
+Northern mid-latitudes,GraphCast,162,3.501,2.654,4.294
+Northern mid-latitudes,GraphCast,168,3.601,2.727,4.392
+Northern mid-latitudes,GraphCast,174,3.818,2.88,4.653
+Northern mid-latitudes,GraphCast,180,3.97,2.993,4.766
+Northern mid-latitudes,GraphCast,186,4.055,3.141,4.884
+Northern mid-latitudes,GraphCast,192,4.13,3.325,4.967
+Northern mid-latitudes,GraphCast,198,4.296,3.334,5.184
+Northern mid-latitudes,GraphCast,204,4.372,3.359,5.159
+Northern mid-latitudes,GraphCast,210,4.489,3.505,5.144
+Northern mid-latitudes,GraphCast,216,4.601,3.666,5.274
+Northern mid-latitudes,GraphCast,222,4.847,3.755,5.626
+Northern mid-latitudes,GraphCast,228,5.019,3.666,6.007
+Northern mid-latitudes,GraphCast,234,5.131,3.605,6.349
+Northern mid-latitudes,GraphCast,240,5.151,3.435,6.516
+Northern mid-latitudes,HRES,0,1.008,0.943,1.057
+Northern mid-latitudes,HRES,6,1.009,0.961,1.073
+Northern mid-latitudes,HRES,12,1.151,1.056,1.279
+Northern mid-latitudes,HRES,18,1.158,1.067,1.285
+Northern mid-latitudes,HRES,24,1.267,1.183,1.384
+Northern mid-latitudes,HRES,30,1.288,1.185,1.385
+Northern mid-latitudes,HRES,36,1.425,1.294,1.554
+Northern mid-latitudes,HRES,42,1.45,1.253,1.575
+Northern mid-latitudes,HRES,48,1.545,1.334,1.721
+Northern mid-latitudes,HRES,54,1.603,1.355,1.8
+Northern mid-latitudes,HRES,60,1.757,1.496,1.967
+Northern mid-latitudes,HRES,66,1.815,1.559,2.071
+Northern mid-latitudes,HRES,72,1.951,1.684,2.385
+Northern mid-latitudes,HRES,78,2.073,1.825,2.595
+Northern mid-latitudes,HRES,84,2.244,1.959,2.702
+Northern mid-latitudes,HRES,90,2.372,2.016,2.966
+Northern mid-latitudes,HRES,96,2.534,2.073,3.369
+Northern mid-latitudes,HRES,102,2.712,2.149,3.833
+Northern mid-latitudes,HRES,108,2.946,2.265,4.305
+Northern mid-latitudes,HRES,114,3.071,2.248,4.504
+Northern mid-latitudes,HRES,120,3.187,2.291,4.343
+Northern mid-latitudes,HRES,126,3.309,2.422,4.199
+Northern mid-latitudes,HRES,132,3.475,2.647,4.553
+Northern mid-latitudes,HRES,138,3.637,2.721,4.857
+Northern mid-latitudes,HRES,144,3.769,2.712,4.994
+Northern mid-latitudes,HRES,150,3.91,2.863,5.017
+Northern mid-latitudes,HRES,156,4.055,2.995,4.947
+Northern mid-latitudes,HRES,162,4.125,3.124,4.861
+Northern mid-latitudes,HRES,168,4.208,3.227,4.972
+Northern mid-latitudes,HRES,174,4.36,3.288,5.139
+Northern mid-latitudes,HRES,180,4.453,3.406,5.334
+Northern mid-latitudes,HRES,186,4.525,3.355,5.44
+Northern mid-latitudes,HRES,192,4.591,3.293,5.638
+Northern mid-latitudes,HRES,198,4.721,3.399,5.654
+Northern mid-latitudes,HRES,204,4.829,3.564,5.66
+Northern mid-latitudes,HRES,210,4.887,3.639,5.959
+Northern mid-latitudes,HRES,216,4.873,3.682,6.095
+Northern mid-latitudes,HRES,222,4.971,3.736,6.416
+Northern mid-latitudes,HRES,228,5.031,3.788,6.64
+Northern mid-latitudes,HRES,234,5.062,3.789,6.777
+Northern mid-latitudes,HRES,240,5.031,3.798,6.699
+Northern mid-latitudes,HRES vs own analysis,0,0.0,0.0,0.0
+Northern mid-latitudes,HRES vs own analysis,6,0.598,0.531,0.672
+Northern mid-latitudes,HRES vs own analysis,12,0.909,0.832,1.027
+Northern mid-latitudes,HRES vs own analysis,18,1.075,0.951,1.357
+Northern mid-latitudes,HRES vs own analysis,24,1.182,1.096,1.311
+Northern mid-latitudes,HRES vs own analysis,30,1.262,1.144,1.429
+Northern mid-latitudes,HRES vs own analysis,36,1.39,1.273,1.527
+Northern mid-latitudes,HRES vs own analysis,42,1.447,1.23,1.59
+Northern mid-latitudes,HRES vs own analysis,48,1.533,1.316,1.732
+Northern mid-latitudes,HRES vs own analysis,54,1.624,1.379,1.798
+Northern mid-latitudes,HRES vs own analysis,60,1.752,1.486,1.954
+Northern mid-latitudes,HRES vs own analysis,66,1.833,1.581,2.063
+Northern mid-latitudes,HRES vs own analysis,72,1.946,1.684,2.37
+Northern mid-latitudes,HRES vs own analysis,78,2.102,1.878,2.616
+Northern mid-latitudes,HRES vs own analysis,84,2.257,1.968,2.723
+Northern mid-latitudes,HRES vs own analysis,90,2.394,2.063,3.005
+Northern mid-latitudes,HRES vs own analysis,96,2.538,2.074,3.368
+Northern mid-latitudes,HRES vs own analysis,102,2.73,2.177,3.84
+Northern mid-latitudes,HRES vs own analysis,108,2.964,2.285,4.333
+Northern mid-latitudes,HRES vs own analysis,114,3.099,2.284,4.548
+Northern mid-latitudes,HRES vs own analysis,120,3.208,2.312,4.369
+Northern mid-latitudes,HRES vs own analysis,126,3.342,2.485,4.246
+Northern mid-latitudes,HRES vs own analysis,132,3.508,2.679,4.611
+Northern mid-latitudes,HRES vs own analysis,138,3.677,2.776,4.901
+Northern mid-latitudes,HRES vs own analysis,144,3.797,2.744,5.026
+Northern mid-latitudes,HRES vs own analysis,150,3.943,2.897,5.053
+Northern mid-latitudes,HRES vs own analysis,156,4.096,3.041,4.997
+Northern mid-latitudes,HRES vs own analysis,162,4.167,3.182,4.91
+Northern mid-latitudes,HRES vs own analysis,168,4.237,3.231,5.004
+Northern mid-latitudes,HRES vs own analysis,174,4.407,3.311,5.158
+Northern mid-latitudes,HRES vs own analysis,180,4.5,3.461,5.373
+Northern mid-latitudes,HRES vs own analysis,186,4.573,3.413,5.509
+Northern mid-latitudes,HRES vs own analysis,192,4.635,3.343,5.709
+Northern mid-latitudes,HRES vs own analysis,198,4.768,3.456,5.727
+Northern mid-latitudes,HRES vs own analysis,204,4.874,3.592,5.756
+Northern mid-latitudes,HRES vs own analysis,210,4.94,3.671,6.056
+Northern mid-latitudes,HRES vs own analysis,216,4.915,3.713,6.17
+Northern mid-latitudes,HRES vs own analysis,222,5.016,3.785,6.483
+Northern mid-latitudes,HRES vs own analysis,228,5.085,3.842,6.723
+Northern mid-latitudes,HRES vs own analysis,234,5.113,3.843,6.833
+Northern mid-latitudes,HRES vs own analysis,240,5.084,3.841,6.746
+Northern mid-latitudes,Persistence,0,0.0,0.0,0.0
+Northern mid-latitudes,Persistence,6,2.614,1.974,3.233
+Northern mid-latitudes,Persistence,12,3.731,2.767,4.743
+Northern mid-latitudes,Persistence,18,4.35,3.103,5.759
+Northern mid-latitudes,Persistence,24,4.729,3.338,6.27
+Northern mid-latitudes,Persistence,30,5.103,3.693,6.582
+Northern mid-latitudes,Persistence,36,5.352,3.903,6.784
+Northern mid-latitudes,Persistence,42,5.502,3.843,7.034
+Northern mid-latitudes,Persistence,48,5.604,3.788,7.165
+Northern mid-latitudes,Persistence,54,5.81,3.921,7.099
+Northern mid-latitudes,Persistence,60,5.914,4.019,6.917
+Northern mid-latitudes,Persistence,66,5.924,4.018,7.129
+Northern mid-latitudes,Persistence,72,5.879,4.051,7.26
+Northern mid-latitudes,Persistence,78,5.958,4.254,7.34
+Northern mid-latitudes,Persistence,84,5.917,4.284,6.996
+Northern mid-latitudes,Persistence,90,5.83,4.226,6.717
+Northern mid-latitudes,Persistence,96,5.765,4.168,6.635
+Northern mid-latitudes,Persistence,102,5.882,4.345,6.779
+Northern mid-latitudes,Persistence,108,5.96,4.4,7.154
+Northern mid-latitudes,Persistence,114,5.996,4.361,7.464
+Northern mid-latitudes,Persistence,120,6.013,4.346,7.393
+Northern mid-latitudes,Persistence,126,6.108,4.487,7.227
+Northern mid-latitudes,Persistence,132,6.105,4.485,7.163
+Northern mid-latitudes,Persistence,138,6.049,4.413,7.094
+Northern mid-latitudes,Persistence,144,5.989,4.301,7.122
+Northern mid-latitudes,Persistence,150,6.058,4.354,7.407
+Northern mid-latitudes,Persistence,156,6.086,4.337,7.601
+Northern mid-latitudes,Persistence,162,6.031,4.195,7.611
+Northern mid-latitudes,Persistence,168,5.986,4.046,7.714
+Northern mid-latitudes,Persistence,174,6.089,4.072,7.948
+Northern mid-latitudes,Persistence,180,6.086,4.069,8.091
+Northern mid-latitudes,Persistence,186,5.992,4.096,8.138
+Northern mid-latitudes,Persistence,192,5.92,4.159,8.17
+Northern mid-latitudes,Persistence,198,6.017,4.391,8.297
+Northern mid-latitudes,Persistence,204,6.085,4.412,8.468
+Northern mid-latitudes,Persistence,210,6.113,4.341,8.414
+Northern mid-latitudes,Persistence,216,6.068,4.191,8.211
+Northern mid-latitudes,Persistence,222,6.1,4.196,7.893
+Northern mid-latitudes,Persistence,228,6.098,4.184,7.86
+Northern mid-latitudes,Persistence,234,6.082,4.262,7.742
+Northern mid-latitudes,Persistence,240,6.093,4.308,7.636
+Southern mid-latitudes,Climatology,0,5.852,4.842,6.46
+Southern mid-latitudes,Climatology,6,5.878,4.796,6.452
+Southern mid-latitudes,Climatology,12,5.852,4.687,6.494
+Southern mid-latitudes,Climatology,18,5.884,4.697,6.601
+Southern mid-latitudes,Climatology,24,5.829,4.657,6.594
+Southern mid-latitudes,Climatology,30,5.865,4.714,6.704
+Southern mid-latitudes,Climatology,36,5.853,4.728,6.729
+Southern mid-latitudes,Climatology,42,5.898,4.792,6.78
+Southern mid-latitudes,Climatology,48,5.846,4.779,6.677
+Southern mid-latitudes,Climatology,54,5.858,4.836,6.601
+Southern mid-latitudes,Climatology,60,5.795,4.811,6.484
+Southern mid-latitudes,Climatology,66,5.792,4.813,6.506
+Southern mid-latitudes,Climatology,72,5.729,4.812,6.406
+Southern mid-latitudes,Climatology,78,5.744,4.889,6.467
+Southern mid-latitudes,Climatology,84,5.693,4.94,6.425
+Southern mid-latitudes,Climatology,90,5.741,5.015,6.509
+Southern mid-latitudes,Climatology,96,5.69,5.063,6.448
+Southern mid-latitudes,Climatology,102,5.717,5.128,6.594
+Southern mid-latitudes,Climatology,108,5.692,5.132,6.64
+Southern mid-latitudes,Climatology,114,5.745,5.197,6.786
+Southern mid-latitudes,Climatology,120,5.71,5.188,6.742
+Southern mid-latitudes,Climatology,126,5.744,5.127,6.816
+Southern mid-latitudes,Climatology,132,5.694,5.057,6.744
+Southern mid-latitudes,Climatology,138,5.724,5.09,6.823
+Southern mid-latitudes,Climatology,144,5.67,5.042,6.744
+Southern mid-latitudes,Climatology,150,5.682,5.03,6.759
+Southern mid-latitudes,Climatology,156,5.632,4.982,6.625
+Southern mid-latitudes,Climatology,162,5.666,5.027,6.621
+Southern mid-latitudes,Climatology,168,5.64,5.018,6.505
+Southern mid-latitudes,Climatology,174,5.683,4.955,6.435
+Southern mid-latitudes,Climatology,180,5.652,4.764,6.289
+Southern mid-latitudes,Climatology,186,5.706,4.692,6.336
+Southern mid-latitudes,Climatology,192,5.67,4.5,6.297
+Southern mid-latitudes,Climatology,198,5.691,4.487,6.284
+Southern mid-latitudes,Climatology,204,5.627,4.353,6.216
+Southern mid-latitudes,Climatology,210,5.661,4.441,6.166
+Southern mid-latitudes,Climatology,216,5.611,4.393,6.137
+Southern mid-latitudes,Climatology,222,5.626,4.477,6.22
+Southern mid-latitudes,Climatology,228,5.588,4.452,6.276
+Southern mid-latitudes,Climatology,234,5.62,4.526,6.366
+Southern mid-latitudes,Climatology,240,5.589,4.558,6.327
+Southern mid-latitudes,GraphCast,0,0.0,0.0,0.0
+Southern mid-latitudes,GraphCast,6,0.504,0.444,0.566
+Southern mid-latitudes,GraphCast,12,0.727,0.627,0.829
+Southern mid-latitudes,GraphCast,18,0.816,0.705,0.932
+Southern mid-latitudes,GraphCast,24,0.963,0.856,1.088
+Southern mid-latitudes,GraphCast,30,1.061,0.88,1.258
+Southern mid-latitudes,GraphCast,36,1.206,1.04,1.426
+Southern mid-latitudes,GraphCast,42,1.332,1.152,1.662
+Southern mid-latitudes,GraphCast,48,1.49,1.287,1.833
+Southern mid-latitudes,GraphCast,54,1.624,1.335,2.072
+Southern mid-latitudes,GraphCast,60,1.765,1.405,2.248
+Southern mid-latitudes,GraphCast,66,1.886,1.467,2.431
+Southern mid-latitudes,GraphCast,72,2.024,1.517,2.59
+Southern mid-latitudes,GraphCast,78,2.174,1.622,2.809
+Southern mid-latitudes,GraphCast,84,2.361,1.777,3.1
+Southern mid-latitudes,GraphCast,90,2.576,1.92,3.457
+Southern mid-latitudes,GraphCast,96,2.795,2.076,3.781
+Southern mid-latitudes,GraphCast,102,2.99,2.268,3.972
+Southern mid-latitudes,GraphCast,108,3.175,2.462,4.201
+Southern mid-latitudes,GraphCast,114,3.364,2.546,4.394
+Southern mid-latitudes,GraphCast,120,3.533,2.681,4.805
+Southern mid-latitudes,GraphCast,126,3.713,2.848,5.06
+Southern mid-latitudes,GraphCast,132,3.888,2.982,5.346
+Southern mid-latitudes,GraphCast,138,4.103,3.086,5.64
+Southern mid-latitudes,GraphCast,144,4.277,3.143,5.964
+Southern mid-latitudes,GraphCast,150,4.451,3.222,6.115
+Southern mid-latitudes,GraphCast,156,4.557,3.276,6.169
+Southern mid-latitudes,GraphCast,162,4.722,3.4,6.418
+Southern mid-latitudes,GraphCast,168,4.836,3.422,6.611
+Southern mid-latitudes,GraphCast,174,5.001,3.466,6.771
+Southern mid-latitudes,GraphCast,180,5.117,3.526,6.681
+Southern mid-latitudes,GraphCast,186,5.275,3.656,6.619
+Southern mid-latitudes,GraphCast,192,5.392,3.781,6.75
+Southern mid-latitudes,GraphCast,198,5.543,3.931,6.922
+Southern mid-latitudes,GraphCast,204,5.679,3.996,7.061
+Southern mid-latitudes,GraphCast,210,5.847,4.143,7.269
+Southern mid-latitudes,GraphCast,216,5.968,4.163,7.496
+Southern mid-latitudes,GraphCast,222,6.14,4.212,7.825
+Southern mid-latitudes,GraphCast,228,6.278,4.227,8.071
+Southern mid-latitudes,GraphCast,234,6.477,4.292,8.499
+Southern mid-latitudes,GraphCast,240,6.584,4.438,8.571
+Southern mid-latitudes,HRES,0,0.898,0.808,0.963
+Southern mid-latitudes,HRES,6,0.942,0.853,1.023
+Southern mid-latitudes,HRES,12,1.043,0.959,1.146
+Southern mid-latitudes,HRES,18,1.095,0.994,1.201
+Southern mid-latitudes,HRES,24,1.233,1.105,1.38
+Southern mid-latitudes,HRES,30,1.324,1.156,1.481
+Southern mid-latitudes,HRES,36,1.516,1.327,1.738
+Southern mid-latitudes,HRES,42,1.654,1.403,2.005
+Southern mid-latitudes,HRES,48,1.845,1.531,2.247
+Southern mid-latitudes,HRES,54,1.987,1.568,2.522
+Southern mid-latitudes,HRES,60,2.144,1.686,2.774
+Southern mid-latitudes,HRES,66,2.3,1.763,3.058
+Southern mid-latitudes,HRES,72,2.486,1.893,3.369
+Southern mid-latitudes,HRES,78,2.671,1.979,3.631
+Southern mid-latitudes,HRES,84,2.874,2.074,3.843
+Southern mid-latitudes,HRES,90,3.123,2.19,4.089
+Southern mid-latitudes,HRES,96,3.366,2.355,4.285
+Southern mid-latitudes,HRES,102,3.577,2.504,4.571
+Southern mid-latitudes,HRES,108,3.78,2.66,4.918
+Southern mid-latitudes,HRES,114,4.008,2.771,5.509
+Southern mid-latitudes,HRES,120,4.206,2.961,6.069
+Southern mid-latitudes,HRES,126,4.405,3.131,6.558
+Southern mid-latitudes,HRES,132,4.586,3.398,6.861
+Southern mid-latitudes,HRES,138,4.766,3.568,6.996
+Southern mid-latitudes,HRES,144,4.944,3.717,7.028
+Southern mid-latitudes,HRES,150,5.097,3.873,6.854
+Southern mid-latitudes,HRES,156,5.203,3.99,6.662
+Southern mid-latitudes,HRES,162,5.317,4.13,6.712
+Southern mid-latitudes,HRES,168,5.428,4.243,6.808
+Southern mid-latitudes,HRES,174,5.56,4.375,6.92
+Southern mid-latitudes,HRES,180,5.681,4.481,6.899
+Southern mid-latitudes,HRES,186,5.854,4.521,7.063
+Southern mid-latitudes,HRES,192,6.008,4.52,7.459
+Southern mid-latitudes,HRES,198,6.155,4.627,7.621
+Southern mid-latitudes,HRES,204,6.254,4.7,7.638
+Southern mid-latitudes,HRES,210,6.394,4.916,7.647
+Southern mid-latitudes,HRES,216,6.488,5.09,7.591
+Southern mid-latitudes,HRES,222,6.591,5.238,7.466
+Southern mid-latitudes,HRES,228,6.69,5.3,7.7
+Southern mid-latitudes,HRES,234,6.778,5.356,7.937
+Southern mid-latitudes,HRES,240,6.809,5.375,8.018
+Southern mid-latitudes,HRES vs own analysis,0,0.0,0.0,0.0
+Southern mid-latitudes,HRES vs own analysis,6,0.622,0.565,0.683
+Southern mid-latitudes,HRES vs own analysis,12,0.883,0.794,1.003
+Southern mid-latitudes,HRES vs own analysis,18,1.094,0.955,1.459
+Southern mid-latitudes,HRES vs own analysis,24,1.228,1.059,1.446
+Southern mid-latitudes,HRES vs own analysis,30,1.378,1.207,1.559
+Southern mid-latitudes,HRES vs own analysis,36,1.541,1.341,1.764
+Southern mid-latitudes,HRES vs own analysis,42,1.724,1.463,2.034
+Southern mid-latitudes,HRES vs own analysis,48,1.881,1.526,2.289
+Southern mid-latitudes,HRES vs own analysis,54,2.06,1.656,2.594
+Southern mid-latitudes,HRES vs own analysis,60,2.196,1.735,2.821
+Southern mid-latitudes,HRES vs own analysis,66,2.361,1.838,3.123
+Southern mid-latitudes,HRES vs own analysis,72,2.533,1.947,3.412
+Southern mid-latitudes,HRES vs own analysis,78,2.721,2.053,3.652
+Southern mid-latitudes,HRES vs own analysis,84,2.918,2.129,3.891
+Southern mid-latitudes,HRES vs own analysis,90,3.184,2.274,4.171
+Southern mid-latitudes,HRES vs own analysis,96,3.413,2.407,4.362
+Southern mid-latitudes,HRES vs own analysis,102,3.64,2.56,4.646
+Southern mid-latitudes,HRES vs own analysis,108,3.831,2.706,4.981
+Southern mid-latitudes,HRES vs own analysis,114,4.069,2.816,5.564
+Southern mid-latitudes,HRES vs own analysis,120,4.264,3.001,6.144
+Southern mid-latitudes,HRES vs own analysis,126,4.469,3.212,6.61
+Southern mid-latitudes,HRES vs own analysis,132,4.633,3.425,6.905
+Southern mid-latitudes,HRES vs own analysis,138,4.828,3.613,7.068
+Southern mid-latitudes,HRES vs own analysis,144,4.995,3.777,7.101
+Southern mid-latitudes,HRES vs own analysis,150,5.167,3.954,6.916
+Southern mid-latitudes,HRES vs own analysis,156,5.267,4.086,6.73
+Southern mid-latitudes,HRES vs own analysis,162,5.38,4.223,6.799
+Southern mid-latitudes,HRES vs own analysis,168,5.484,4.312,6.896
+Southern mid-latitudes,HRES vs own analysis,174,5.621,4.428,7.017
+Southern mid-latitudes,HRES vs own analysis,180,5.745,4.556,6.998
+Southern mid-latitudes,HRES vs own analysis,186,5.915,4.58,7.128
+Southern mid-latitudes,HRES vs own analysis,192,6.069,4.579,7.54
+Southern mid-latitudes,HRES vs own analysis,198,6.214,4.712,7.706
+Southern mid-latitudes,HRES vs own analysis,204,6.328,4.791,7.699
+Southern mid-latitudes,HRES vs own analysis,210,6.454,4.999,7.726
+Southern mid-latitudes,HRES vs own analysis,216,6.555,5.152,7.679
+Southern mid-latitudes,HRES vs own analysis,222,6.653,5.295,7.535
+Southern mid-latitudes,HRES vs own analysis,228,6.76,5.373,7.762
+Southern mid-latitudes,HRES vs own analysis,234,6.831,5.401,7.971
+Southern mid-latitudes,HRES vs own analysis,240,6.879,5.435,8.105
+Southern mid-latitudes,Persistence,0,0.0,0.0,0.0
+Southern mid-latitudes,Persistence,6,3.592,3.154,4.035
+Southern mid-latitudes,Persistence,12,5.292,4.736,5.953
+Southern mid-latitudes,Persistence,18,6.359,5.39,7.025
+Southern mid-latitudes,Persistence,24,6.938,5.631,7.588
+Southern mid-latitudes,Persistence,30,7.327,5.644,8.219
+Southern mid-latitudes,Persistence,36,7.497,5.439,8.611
+Southern mid-latitudes,Persistence,42,7.662,5.402,9.099
+Southern mid-latitudes,Persistence,48,7.739,5.755,9.451
+Southern mid-latitudes,Persistence,54,7.939,6.226,9.732
+Southern mid-latitudes,Persistence,60,8.058,6.415,9.825
+Southern mid-latitudes,Persistence,66,8.205,6.374,9.884
+Southern mid-latitudes,Persistence,72,8.213,6.115,9.715
+Southern mid-latitudes,Persistence,78,8.227,6.141,9.578
+Southern mid-latitudes,Persistence,84,8.185,6.267,9.313
+Southern mid-latitudes,Persistence,90,8.282,6.611,9.423
+Southern mid-latitudes,Persistence,96,8.344,6.674,9.574
+Southern mid-latitudes,Persistence,102,8.427,6.56,9.856
+Southern mid-latitudes,Persistence,108,8.391,6.367,9.783
+Southern mid-latitudes,Persistence,114,8.432,6.398,9.451
+Southern mid-latitudes,Persistence,120,8.386,6.496,9.112
+Southern mid-latitudes,Persistence,126,8.418,6.853,9.018
+Southern mid-latitudes,Persistence,132,8.358,7.206,8.949
+Southern mid-latitudes,Persistence,138,8.34,7.428,8.918
+Southern mid-latitudes,Persistence,144,8.179,7.288,8.829
+Southern mid-latitudes,Persistence,150,8.098,7.068,8.855
+Southern mid-latitudes,Persistence,156,7.975,6.822,8.823
+Southern mid-latitudes,Persistence,162,8.008,6.573,9.116
+Southern mid-latitudes,Persistence,168,7.999,6.243,9.389
+Southern mid-latitudes,Persistence,174,8.054,5.993,9.543
+Southern mid-latitudes,Persistence,180,8.025,5.93,9.41
+Southern mid-latitudes,Persistence,186,8.062,6.134,9.391
+Southern mid-latitudes,Persistence,192,8.013,6.224,9.357
+Southern mid-latitudes,Persistence,198,8.063,6.406,9.282
+Southern mid-latitudes,Persistence,204,8.038,6.47,9.248
+Southern mid-latitudes,Persistence,210,8.112,6.622,9.498
+Southern mid-latitudes,Persistence,216,8.092,6.573,9.485
+Southern mid-latitudes,Persistence,222,8.148,6.475,9.463
+Southern mid-latitudes,Persistence,228,8.06,6.6,9.133
+Southern mid-latitudes,Persistence,234,8.003,6.756,9.014
+Southern mid-latitudes,Persistence,240,7.894,6.792,8.832
+Tropics,Climatology,0,2.2,2.065,2.403
+Tropics,Climatology,6,2.199,2.045,2.453
+Tropics,Climatology,12,2.181,2.031,2.432
+Tropics,Climatology,18,2.195,2.043,2.48
+Tropics,Climatology,24,2.176,2.015,2.459
+Tropics,Climatology,30,2.184,2.037,2.423
+Tropics,Climatology,36,2.172,1.998,2.404
+Tropics,Climatology,42,2.181,1.991,2.436
+Tropics,Climatology,48,2.172,1.945,2.456
+Tropics,Climatology,54,2.179,1.915,2.522
+Tropics,Climatology,60,2.154,1.936,2.493
+Tropics,Climatology,66,2.168,1.908,2.51
+Tropics,Climatology,72,2.147,1.901,2.428
+Tropics,Climatology,78,2.162,1.942,2.435
+Tropics,Climatology,84,2.143,1.943,2.393
+Tropics,Climatology,90,2.156,1.929,2.387
+Tropics,Climatology,96,2.145,1.925,2.323
+Tropics,Climatology,102,2.162,1.973,2.317
+Tropics,Climatology,108,2.141,1.954,2.348
+Tropics,Climatology,114,2.173,1.97,2.462
+Tropics,Climatology,120,2.17,1.935,2.527
+Tropics,Climatology,126,2.169,1.934,2.581
+Tropics,Climatology,132,2.139,1.931,2.553
+Tropics,Climatology,138,2.145,1.952,2.564
+Tropics,Climatology,144,2.145,1.95,2.613
+Tropics,Climatology,150,2.169,1.959,2.626
+Tropics,Climatology,156,2.169,1.967,2.6
+Tropics,Climatology,162,2.176,1.98,2.592
+Tropics,Climatology,168,2.159,1.911,2.579
+Tropics,Climatology,174,2.167,1.944,2.628
+Tropics,Climatology,180,2.143,1.958,2.582
+Tropics,Climatology,186,2.144,1.943,2.545
+Tropics,Climatology,192,2.137,1.949,2.518
+Tropics,Climatology,198,2.162,1.942,2.566
+Tropics,Climatology,204,2.151,1.939,2.54
+Tropics,Climatology,210,2.176,1.91,2.601
+Tropics,Climatology,216,2.165,1.891,2.549
+Tropics,Climatology,222,2.185,1.892,2.629
+Tropics,Climatology,228,2.158,1.857,2.541
+Tropics,Climatology,234,2.169,1.897,2.572
+Tropics,Climatology,240,2.162,1.91,2.555
+Tropics,GraphCast,0,0.0,0.0,0.0
+Tropics,GraphCast,6,0.41,0.388,0.427
+Tropics,GraphCast,12,0.631,0.593,0.673
+Tropics,GraphCast,18,0.704,0.686,0.739
+Tropics,GraphCast,24,0.781,0.756,0.809
+Tropics,GraphCast,30,0.797,0.78,0.814
+Tropics,GraphCast,36,0.867,0.842,0.898
+Tropics,GraphCast,42,0.884,0.844,0.953
+Tropics,GraphCast,48,0.928,0.889,1.008
+Tropics,GraphCast,54,0.935,0.849,0.994
+Tropics,GraphCast,60,0.989,0.896,1.055
+Tropics,GraphCast,66,1.015,0.939,1.063
+Tropics,GraphCast,72,1.047,0.991,1.131
+Tropics,GraphCast,78,1.064,0.99,1.169
+Tropics,GraphCast,84,1.107,1.012,1.198
+Tropics,GraphCast,90,1.131,1.032,1.222
+Tropics,GraphCast,96,1.165,1.073,1.278
+Tropics,GraphCast,102,1.185,1.079,1.324
+Tropics,GraphCast,108,1.231,1.122,1.4
+Tropics,GraphCast,114,1.267,1.125,1.428
+Tropics,GraphCast,120,1.3,1.158,1.453
+Tropics,GraphCast,126,1.313,1.175,1.498
+Tropics,GraphCast,132,1.359,1.242,1.563
+Tropics,GraphCast,138,1.403,1.282,1.632
+Tropics,GraphCast,144,1.447,1.304,1.674
+Tropics,GraphCast,150,1.477,1.344,1.691
+Tropics,GraphCast,156,1.525,1.389,1.725
+Tropics,GraphCast,162,1.558,1.422,1.784
+Tropics,GraphCast,168,1.576,1.433,1.773
+Tropics,GraphCast,174,1.595,1.435,1.785
+Tropics,GraphCast,180,1.627,1.444,1.813
+Tropics,GraphCast,186,1.663,1.441,1.895
+Tropics,GraphCast,192,1.696,1.445,1.942
+Tropics,GraphCast,198,1.735,1.434,1.982
+Tropics,GraphCast,204,1.768,1.439,2.003
+Tropics,GraphCast,210,1.816,1.411,2.061
+Tropics,GraphCast,216,1.858,1.442,2.051
+Tropics,GraphCast,222,1.936,1.522,2.09
+Tropics,GraphCast,228,1.983,1.6,2.154
+Tropics,GraphCast,234,2.045,1.702,2.201
+Tropics,GraphCast,240,2.081,1.809,2.256
+Tropics,HRES,0,0.875,0.838,0.909
+Tropics,HRES,6,0.923,0.885,0.949
+Tropics,HRES,12,1.041,0.996,1.078
+Tropics,HRES,18,1.094,1.056,1.123
+Tropics,HRES,24,1.134,1.069,1.205
+Tropics,HRES,30,1.136,1.09,1.191
+Tropics,HRES,36,1.219,1.16,1.278
+Tropics,HRES,42,1.241,1.177,1.304
+Tropics,HRES,48,1.271,1.206,1.332
+Tropics,HRES,54,1.268,1.199,1.321
+Tropics,HRES,60,1.343,1.234,1.423
+Tropics,HRES,66,1.384,1.299,1.455
+Tropics,HRES,72,1.396,1.306,1.469
+Tropics,HRES,78,1.403,1.293,1.522
+Tropics,HRES,84,1.466,1.378,1.582
+Tropics,HRES,90,1.487,1.407,1.565
+Tropics,HRES,96,1.51,1.414,1.613
+Tropics,HRES,102,1.522,1.4,1.655
+Tropics,HRES,108,1.584,1.48,1.723
+Tropics,HRES,114,1.622,1.499,1.749
+Tropics,HRES,120,1.65,1.496,1.789
+Tropics,HRES,126,1.652,1.519,1.765
+Tropics,HRES,132,1.713,1.566,1.816
+Tropics,HRES,138,1.739,1.638,1.859
+Tropics,HRES,144,1.765,1.64,1.961
+Tropics,HRES,150,1.783,1.645,1.983
+Tropics,HRES,156,1.839,1.697,2.016
+Tropics,HRES,162,1.869,1.732,2.065
+Tropics,HRES,168,1.891,1.708,2.046
+Tropics,HRES,174,1.912,1.738,2.11
+Tropics,HRES,180,1.969,1.767,2.159
+Tropics,HRES,186,2.003,1.809,2.206
+Tropics,HRES,192,2.024,1.808,2.266
+Tropics,HRES,198,2.073,1.831,2.375
+Tropics,HRES,204,2.124,1.9,2.422
+Tropics,HRES,210,2.162,1.891,2.412
+Tropics,HRES,216,2.185,1.865,2.408
+Tropics,HRES,222,2.22,1.886,2.481
+Tropics,HRES,228,2.253,1.889,2.515
+Tropics,HRES,234,2.282,1.919,2.631
+Tropics,HRES,240,2.297,1.95,2.612
+Tropics,HRES vs own analysis,0,0.0,0.0,0.0
+Tropics,HRES vs own analysis,6,0.607,0.555,0.652
+Tropics,HRES vs own analysis,12,0.907,0.875,0.941
+Tropics,HRES vs own analysis,18,1.084,1.014,1.296
+Tropics,HRES vs own analysis,24,1.104,1.037,1.137
+Tropics,HRES vs own analysis,30,1.162,1.096,1.233
+Tropics,HRES vs own analysis,36,1.222,1.163,1.282
+Tropics,HRES vs own analysis,42,1.282,1.21,1.354
+Tropics,HRES vs own analysis,48,1.285,1.206,1.34
+Tropics,HRES vs own analysis,54,1.312,1.262,1.382
+Tropics,HRES vs own analysis,60,1.365,1.264,1.436
+Tropics,HRES vs own analysis,66,1.425,1.355,1.494
+Tropics,HRES vs own analysis,72,1.425,1.311,1.482
+Tropics,HRES vs own analysis,78,1.455,1.371,1.538
+Tropics,HRES vs own analysis,84,1.494,1.397,1.606
+Tropics,HRES vs own analysis,90,1.54,1.467,1.609
+Tropics,HRES vs own analysis,96,1.542,1.449,1.64
+Tropics,HRES vs own analysis,102,1.579,1.468,1.706
+Tropics,HRES vs own analysis,108,1.622,1.514,1.768
+Tropics,HRES vs own analysis,114,1.671,1.54,1.808
+Tropics,HRES vs own analysis,120,1.678,1.547,1.807
+Tropics,HRES vs own analysis,126,1.708,1.573,1.809
+Tropics,HRES vs own analysis,132,1.746,1.616,1.876
+Tropics,HRES vs own analysis,138,1.795,1.666,1.915
+Tropics,HRES vs own analysis,144,1.796,1.665,1.984
+Tropics,HRES vs own analysis,150,1.84,1.708,2.031
+Tropics,HRES vs own analysis,156,1.878,1.745,2.068
+Tropics,HRES vs own analysis,162,1.927,1.789,2.097
+Tropics,HRES vs own analysis,168,1.931,1.746,2.058
+Tropics,HRES vs own analysis,174,1.962,1.778,2.126
+Tropics,HRES vs own analysis,180,2.01,1.852,2.189
+Tropics,HRES vs own analysis,186,2.043,1.818,2.221
+Tropics,HRES vs own analysis,192,2.058,1.842,2.29
+Tropics,HRES vs own analysis,198,2.114,1.883,2.388
+Tropics,HRES vs own analysis,204,2.16,1.927,2.441
+Tropics,HRES vs own analysis,210,2.198,1.926,2.419
+Tropics,HRES vs own analysis,216,2.222,1.911,2.452
+Tropics,HRES vs own analysis,222,2.262,1.96,2.534
+Tropics,HRES vs own analysis,228,2.299,1.953,2.567
+Tropics,HRES vs own analysis,234,2.322,1.974,2.665
+Tropics,HRES vs own analysis,240,2.339,2.014,2.684
+Tropics,Persistence,0,0.0,0.0,0.0
+Tropics,Persistence,6,1.304,1.251,1.371
+Tropics,Persistence,12,1.757,1.643,1.824
+Tropics,Persistence,18,1.866,1.706,2.047
+Tropics,Persistence,24,1.922,1.695,2.158
+Tropics,Persistence,30,2.192,1.892,2.481
+Tropics,Persistence,36,2.417,2.114,2.743
+Tropics,Persistence,42,2.465,2.16,2.849
+Tropics,Persistence,48,2.469,2.1,2.839
+Tropics,Persistence,54,2.617,2.288,2.985
+Tropics,Persistence,60,2.736,2.364,3.06
+Tropics,Persistence,66,2.734,2.391,3.099
+Tropics,Persistence,72,2.671,2.337,2.952
+Tropics,Persistence,78,2.748,2.43,3.061
+Tropics,Persistence,84,2.825,2.481,3.076
+Tropics,Persistence,90,2.795,2.517,3.091
+Tropics,Persistence,96,2.744,2.46,2.979
+Tropics,Persistence,102,2.825,2.546,3.051
+Tropics,Persistence,108,2.887,2.596,3.149
+Tropics,Persistence,114,2.858,2.625,3.049
+Tropics,Persistence,120,2.803,2.55,3.057
+Tropics,Persistence,126,2.874,2.658,3.133
+Tropics,Persistence,132,2.937,2.709,3.24
+Tropics,Persistence,138,2.916,2.709,3.169
+Tropics,Persistence,144,2.876,2.654,3.174
+Tropics,Persistence,150,2.953,2.742,3.27
+Tropics,Persistence,156,3.02,2.833,3.342
+Tropics,Persistence,162,2.998,2.78,3.304
+Tropics,Persistence,168,2.939,2.679,3.278
+Tropics,Persistence,174,3.011,2.736,3.4
+Tropics,Persistence,180,3.047,2.756,3.421
+Tropics,Persistence,186,3.006,2.669,3.336
+Tropics,Persistence,192,2.935,2.55,3.274
+Tropics,Persistence,198,3.009,2.59,3.359
+Tropics,Persistence,204,3.058,2.574,3.448
+Tropics,Persistence,210,3.037,2.494,3.422
+Tropics,Persistence,216,2.967,2.386,3.362
+Tropics,Persistence,222,3.028,2.464,3.498
+Tropics,Persistence,228,3.079,2.464,3.492
+Tropics,Persistence,234,3.035,2.412,3.466
+Tropics,Persistence,240,2.979,2.416,3.38

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ten days of wind</title>
-<meta name="description" content="A 10-day GraphCast wind forecast on a globe you can turn, checked against the real weather.">
+<meta name="description" content="GraphCast 10-day wind forecasts for 2022, verified against ERA5, ECMWF HRES and 1,159 weather stations.">
 <meta property="og:title" content="Ten days of wind">
 <meta property="og:image" content="https://ibaadgeo.github.io/wind-forecast/globe.png">
 <style>
@@ -29,7 +29,12 @@ p{margin:0 0 14px;color:var(--muted)}
 button{font:600 16px/1 "Segoe UI",system-ui,sans-serif;min-width:92px;height:44px;border-radius:22px;border:0;background:var(--accent);color:#1b1a08;cursor:pointer}
 #time{flex:1;height:44px;accent-color:var(--accent);cursor:pointer}
 fieldset{display:flex;margin:24px 0 0;padding:3px;border:1px solid #5c7486;border-radius:22px}
-fieldset label{position:relative;flex:1;text-align:center;font-weight:600;line-height:36px;padding:0 16px;border-radius:18px;color:var(--ink);white-space:nowrap}
+fieldset label{position:relative;flex:1;text-align:center;font-weight:600;line-height:36px;padding:0 10px;border-radius:18px;color:var(--ink);white-space:nowrap}
+.more{display:flex;gap:18px;align-items:center;justify-content:space-between;margin-top:16px}
+.more label{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}
+.more input{width:20px;height:20px;margin:0;accent-color:var(--accent)}
+#follow{background:none;border:1px solid #5c7486;color:var(--ink);padding:0 18px}
+#follow[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 fieldset input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
 fieldset label:has(:checked){background:var(--ink);color:var(--bg)}
 fieldset label:has(:focus-visible){outline:2px solid var(--accent);outline-offset:3px}
@@ -38,6 +43,8 @@ section{padding:40px clamp(16px,4vw,56px) 56px;display:grid;grid-template-column
 h2{font-size:26px;line-height:1.15;margin:0 0 12px}
 img{width:100%;height:auto;display:block}
 small{font-size:13px;color:var(--muted);display:block}
+footer{padding:8px clamp(16px,4vw,56px) 56px;max-width:900px}
+footer small+small{margin-top:10px}
 a{color:var(--ink)}
 @media(max-width:800px){main,section{display:block}#globe{height:min(92vw,60svh);margin-top:16px}picture{display:block;margin-top:32px}}
 </style>
@@ -46,18 +53,23 @@ a{color:var(--ink)}
 <main>
   <div class="text">
     <h1>Ten days of wind</h1>
-    <p>DeepMind's GraphCast was given the weather at two moments on the 1st of January 2022. It predicted the rest. Switch to the real wind to see what happened.</p>
+    <p>GraphCast forecast of 10 m wind, started at 00 UTC on the 1st of January 2022 and compared with ERA5 reanalysis. An Atlantic storm deepened by 42 hPa in 24 hours on the 4th and 5th.</p>
     <fieldset id="source" aria-label="Wind shown">
       <label><input type="radio" name="source" value="forecast" checked autocomplete="off">Forecast</label>
-      <label><input type="radio" name="source" value="era5" autocomplete="off">Real (ERA5)</label>
+      <label><input type="radio" name="source" value="era5" autocomplete="off">ERA5</label>
+      <label><input type="radio" name="source" value="error" autocomplete="off">Error</label>
     </fieldset>
     <div id="when"></div>
     <p id="lead"></p>
     <div class="ramp" id="ramp"></div>
     <div class="ticks"><span>0</span><span style="left:20%">5</span><span style="left:40%">10</span><span style="left:60%">15</span><span style="left:80%">20</span><span>25+ m/s</span></div>
+    <div class="more">
+      <button id="follow" aria-pressed="false">Storm track</button>
+      <label><input type="checkbox" id="isobars" autocomplete="off">Pressure lines</label>
+    </div>
     <p id="probe"></p>
   </div>
-  <canvas id="globe" tabindex="0" role="img" aria-label="Globe showing wind speed by colour and wind direction by moving white trails. Use the arrow keys to turn it."></canvas>
+  <canvas id="globe" tabindex="0" role="img" aria-label="Globe showing wind speed by colour and wind direction by moving white trails. Arrow keys rotate it."></canvas>
   <div class="bar">
     <button id="play">Pause</button>
     <input id="time" type="range" min="0" max="40" step="0.01" value="0" aria-label="Hours ahead">
@@ -65,14 +77,36 @@ a{color:var(--ink)}
 </main>
 <section>
   <div>
-    <h2>How far can you trust it?</h2>
-    <p>Each 6-hour prediction is fed back in to make the next one, so its mistakes carry forward. The chart compares it with the real ERA5 wind, worldwide.</p>
-    <p>Typical error is the RMSE of the east-west and north-south parts of the wind, so it counts wrong direction as well as wrong speed.</p>
-    <small>One forecast from one start date. Wind is 10 m above the surface on a 1° grid, blended between 6-hour steps. Trails run 4 times faster than the wind would at this playback speed.</small>
-    <small style="margin-top:12px">Model: <a href="https://arxiv.org/abs/2212.12794">GraphCast</a>, Google DeepMind. Weather: ERA5, ECMWF; contains modified Copernicus Climate Change Service information. Coastlines: Natural Earth. Inspired by <a href="https://earth.nullschool.net/">earth.nullschool.net</a>. Code by Ibaad Sidik <a href="https://github.com/IbaadGEO/wind-forecast">on GitHub</a>.</small>
+    <h2>Storm pressure within 3 hPa at three days, peak wind too low</h2>
+    <p>The storm's central pressure fell 42 hPa in 24 hours and reached a minimum of 932 hPa at 06 UTC on the 6th of January. GraphCast forecasts started on the 3rd, 4th and 5th matched the minimum to within 3 hPa and its position to about 50 km. The forecast started on the 1st, shown on the globe, was 10 hPa too weak and 485 km out.</p>
+    <p>GraphCast's peak wind stayed below 29 m/s from all five start dates, against 33 m/s in ERA5 and 46 m/s in the ECMWF analysis. HRES, ECMWF's physics-based forecast, peaked at 35 to 51 m/s.</p>
+    <small>Maximum 10 m wind within 700 km of the storm centre, 3rd to 7th of January 2022.</small>
   </div>
-  <picture><source media="(max-width:800px)" srcset="wind_error_small.png"><img src="wind_error.png" alt="Line chart of wind error over ten days for GraphCast and for assuming no change."></picture>
+  <picture><source media="(max-width:800px)" srcset="storm_small.png"><img src="storm.png" loading="lazy" alt="Central pressure and maximum wind of the January 2022 storm in GraphCast and HRES, by start date. Both match the ERA5 pressure minimum of 932 hPa. GraphCast wind stays below 29 m/s; HRES reaches 35 to 51 m/s."></picture>
 </section>
+<section>
+  <div>
+    <h2>Skilful to 8 days, with lower error than HRES</h2>
+    <p>Twelve 10-day forecasts were started on the 15th of each month in 2022. GraphCast had a lower RMSE than HRES in all 12 up to day 5. The difference in the 12-forecast RMSE was 27% at day 1, 18% at day 5 and 4% at day 10.</p>
+    <p>GraphCast's RMSE passed climatology, the 1990 to 2019 average for the date, after 8 days. HRES passed it after 7.</p>
+    <small>RMSE per wind component against ERA5, weighted by area. Shading is the range of the 12 forecasts. Persistence holds the initial wind constant. ERA5 initial states include later observations than HRES has, worth up to 5% of RMSE (Rasp et al., 2024).</small>
+  </div>
+  <picture><source media="(max-width:800px)" srcset="wind_error_small.png"><img src="wind_error.png" loading="lazy" alt="Global wind RMSE by lead time. GraphCast rises from 0.9 m/s at day 1 to 4.5 at day 10, HRES from 1.2 to 4.7. Climatology is near 4 and persistence levels off near 5.5."></picture>
+</section>
+<section>
+  <div>
+    <h2>Gale-force area is 38% too small</h2>
+    <p>Averaged over the 10 days, wind of 17.2 m/s or more covered 0.43% of the globe in GraphCast and 0.70% in ERA5. HRES covered 0.77%, against 0.81% in the ECMWF analysis.</p>
+    <p>GraphCast is trained on mean squared error, which favours smooth fields. Bonavita (2024) reports the same loss of small-scale energy in machine learning weather models.</p>
+    <small>Same 12 forecasts, daily means.</small>
+  </div>
+  <picture><source media="(max-width:800px)" srcset="gales_small.png"><img src="gales.png" loading="lazy" alt="Percentage of the globe with wind of 17.2 m/s or more. ERA5, HRES and the ECMWF analysis stay between 0.65 and 0.9. GraphCast falls from 0.77 to 0.33 by day 10."></picture>
+</section>
+<footer>
+  <p>Methods, regional and weather station results, and references: <a href="https://github.com/IbaadGEO/wind-forecast">github.com/IbaadGEO/wind-forecast</a></p>
+  <small>Wind at 10 m on a 1° grid, interpolated between 6-hour steps. Trails move at 4 times the playback speed. The Error view shows the length of the vector difference, about 1.4 times the RMSE per component.</small>
+  <small>Model: <a href="https://doi.org/10.1126/science.adi2336">GraphCast</a>, Google DeepMind. ERA5: contains modified Copernicus Climate Change Service information. HRES: © ECMWF, via <a href="https://doi.org/10.1029/2023MS004019">WeatherBench 2</a>. Coastlines: Natural Earth. Inspired by <a href="https://earth.nullschool.net/">earth.nullschool.net</a>. Ibaad Sidik, 2026.</small>
+</footer>
 <script src="wind-data.js"></script>
 <script>
 {
@@ -81,23 +115,25 @@ const HOURS_PER_SEC = 6, TRAIL_BOOST = 4, MAX_SPEED = 25, COUNT = 4000, TAIL = 1
 const $ = id => document.getElementById(id);
 const unpack = d => ({ scale: d.scale, wind: Int8Array.from(atob(d.wind), c => c.charCodeAt(0)) });
 const sets = { forecast: unpack(DATA) };
-let shown = 'forecast', note = '';
+let shown = 'forecast', note = '', following = false;
 const canvas = $('globe'), ctx = canvas.getContext('2d');
 const small = document.createElement('canvas'), sctx = small.getContext('2d');
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // Colour scale: gets steadily lighter with speed, so it also reads without hue.
-const STOPS = ['#0c1c3c', '#134a72', '#17807f', '#5cb573', '#f3d35b'];
-$('ramp').style.background = `linear-gradient(90deg,${STOPS})`;
-const lut = new Uint32Array(256).map((_, i) => {
+const WIND = ['#0c1c3c', '#134a72', '#17807f', '#5cb573', '#f3d35b'], ERROR = ['#17142e', '#54205f', '#a03461', '#e0694a', '#fbd58f'];
+const makeLut = STOPS => new Uint32Array(256).map((_, i) => {
   const p = i / 255 * (STOPS.length - 1), k = Math.min(p | 0, STOPS.length - 2), f = p - k;
   const ch = (s, j) => parseInt(s.slice(1 + 2 * j, 3 + 2 * j), 16);
   const [r, g, b] = [0, 1, 2].map(j => Math.round(ch(STOPS[k], j) * (1 - f) + ch(STOPS[k + 1], j) * f));
   return (255 << 24 | b << 16 | g << 8 | r) >>> 0;
 });
+const luts = { wind: makeLut(WIND), error: makeLut(ERROR) };
+const paintRamp = () => { $('ramp').style.background = `linear-gradient(90deg,${shown === 'error' ? ERROR : WIND})`; };
+paintRamp();
 
 let time = 0, playing = !still, lon0 = -30, lat0 = 25, pointer = null, dragging = null, lastTouch = -1e9;
-let W, H, R, dpr, px, image, pixels, rowOf, dlonOf, mappedLat = null;
+let zoom = 1, W, H, R, dpr, px, image, pixels, rowOf, dlonOf, mappedLat = null, fitR = 0;
 
 // Wind now, blended between the two nearest 6-hour steps.
 const U = new Float32Array(CELLS), V = new Float32Array(CELLS), S = new Float32Array(CELLS);
@@ -105,10 +141,15 @@ let blended = -1;
 function blend() {
   if (blended === time) return;
   blended = time;
-  const { wind, scale: s } = sets[shown], a = Math.min(time | 0, LAST - 1), f = time - a, o = a * CELLS, vo = (LAST + 1) * CELLS + o;
+  const { wind, scale: s } = sets[shown === 'error' ? 'forecast' : shown], a = Math.min(time | 0, LAST - 1), f = time - a, o = a * CELLS, vo = (LAST + 1) * CELLS + o;
+  const real = shown === 'error' && sets.era5;
   for (let i = 0; i < CELLS; i++) {
     U[i] = s * (wind[o + i] * (1 - f) + wind[o + CELLS + i] * f);
     V[i] = s * (wind[vo + i] * (1 - f) + wind[vo + CELLS + i] * f);
+    if (real) {                                  // the length of the arrow between forecast and ERA5 wind
+      U[i] -= real.scale * (real.wind[o + i] * (1 - f) + real.wind[o + CELLS + i] * f);
+      V[i] -= real.scale * (real.wind[vo + i] * (1 - f) + real.wind[vo + CELLS + i] * f);
+    }
     S[i] = Math.hypot(U[i], V[i]);
   }
 }
@@ -134,6 +175,37 @@ function setView() {
 
 const coast = DATA.coast.map(line => Float32Array.from(line.flatMap(([lon, lat]) => unit(lon, lat))));
 
+// Lines of equal pressure every 8 hPa, on a 2 degree grid, as pairs of points on the sphere.
+let isobars = [], isobarsAt = '';
+const PLAT = 91, PLON = 180, PCELLS = PLAT * PLON, field = new Float32Array(PCELLS);
+function traceIsobars() {
+  const key = shown + time;
+  if (isobarsAt === key) return;
+  isobarsAt = key; isobars = [];
+  const raw = sets.pressure[shown === 'forecast' ? 'forecast' : 'era5'], a = Math.min(time | 0, LAST - 1), f = time - a;
+  for (let i = 0; i < PCELLS; i++) field[i] = 890 + .75 * (raw[a * PCELLS + i] * (1 - f) + raw[(a + 1) * PCELLS + i] * f);
+  for (let y = 0; y < PLAT - 1; y++) for (let x = 0; x < PLON; x++) {
+    const x1 = (x + 1) % PLON, c = [field[y * PLON + x], field[y * PLON + x1], field[(y + 1) * PLON + x1], field[(y + 1) * PLON + x]];
+    for (let level = Math.ceil(Math.min(...c) / 8) * 8; level < Math.max(...c); level += 8) {
+      const hits = [];
+      for (let e = 0; e < 4; e++) {
+        const p = c[e], q = c[(e + 1) % 4];
+        if (p < level === q < level) continue;
+        const t = (level - p) / (q - p), [dx, dy] = [[t, 0], [1, t], [1 - t, 1], [0, 1 - t]][e];
+        hits.push(unit((x + dx) * 2, (y + dy) * 2 - 90));
+      }
+      for (let h = 0; h + 1 < hits.length; h += 2) isobars.push(hits[h], hits[h + 1]);
+    }
+  }
+}
+
+// The storm's centre at a time, blended between 6-hour steps. Longitudes here never cross 0.
+const STORM = DATA.storm, STORM_FROM = STORM.real[0][0], STORM_TO = STORM.real.at(-1)[0];
+function stormAt(path, t) {
+  const i = Math.max(0, Math.min(path.length - 2, Math.floor(t) - path[0][0])), f = Math.max(0, Math.min(1, t - path[i][0]));
+  return path[i].map((v, k) => v + (path[i + 1][k] - v) * f);
+}
+
 // Each particle keeps its recent path as points on the sphere, so trails stay put when the globe turns.
 const pLon = new Float32Array(COUNT), pLat = new Float32Array(COUNT), life = new Float32Array(COUNT);
 const path = new Float32Array(COUNT * TAIL * 3);
@@ -157,7 +229,7 @@ function moveParticles(dt) {
 
 function resize() {
   dpr = Math.min(devicePixelRatio || 1, 2);
-  W = canvas.clientWidth; H = canvas.clientHeight; R = Math.min(W, H) / 2 - 8;
+  W = canvas.clientWidth; H = canvas.clientHeight; R = fitR = Math.min(W, H) / 2 - 8;
   canvas.width = W * dpr; canvas.height = H * dpr;
   px = Math.round(Math.min(2 * R, 360));
   small.width = small.height = px;
@@ -178,7 +250,8 @@ function mapPixels() {
 }
 
 function draw() {
-  blend(); mapPixels(); setView();
+  blend(); mapPixels(); setView(); R = fitR * zoom;
+  const lut = luts[shown === 'error' ? 'error' : 'wind'];
   for (let i = 0; i < pixels.length; i++) if (rowOf[i] >= 0)
     pixels[i] = lut[Math.min(255, sample(S, rowOf[i], dlonOf[i] + lon0) / MAX_SPEED * 255) | 0];
   sctx.putImageData(image, 0, 0);
@@ -197,10 +270,22 @@ function draw() {
   }
   ctx.strokeStyle = 'rgba(170,200,215,.5)'; ctx.lineWidth = 1; ctx.stroke();
 
+  if ($('isobars').checked && sets.pressure) {
+    traceIsobars();
+    ctx.beginPath();
+    for (let i = 0; i < isobars.length; i += 2) {
+      const [p, q] = [isobars[i], isobars[i + 1]];
+      if (g * p[0] + h * p[1] + l * p[2] < .03) continue;
+      ctx.moveTo((a * p[0] + c * p[2]) * R, -(d * p[0] + e * p[1] + f * p[2]) * R);
+      ctx.lineTo((a * q[0] + c * q[2]) * R, -(d * q[0] + e * q[1] + f * q[2]) * R);
+    }
+    ctx.strokeStyle = 'rgba(234,242,245,.6)'; ctx.lineWidth = 1.2; ctx.stroke();
+  }
+
   ctx.lineWidth = 1.1;
-  const BANDS = 4, seg = TAIL - 1;
+  const BANDS = shown === 'error' ? 0 : 4, seg = TAIL - 1;       // the error map has no trails
   for (let b = 0; b < BANDS; b++) {            // older parts of each trail are fainter
-    ctx.strokeStyle = `rgba(255,255,255,${.12 + .2 * b})`;
+    ctx.strokeStyle = `rgba(255,255,255,${(.12 + .2 * b) * ($('isobars').checked ? .45 : 1)})`;
     const from = Math.floor(seg * b / BANDS), to = Math.floor(seg * (b + 1) / BANDS);
     for (let i = 0; i < COUNT; i++) {
       if (i % 100 === 0) { ctx.stroke(); ctx.beginPath(); }     // many short paths draw far faster than one huge one
@@ -215,7 +300,21 @@ function draw() {
   }
   const shade = ctx.createRadialGradient(-R * .25, -R * .3, R * .3, 0, 0, R);
   shade.addColorStop(0, 'rgba(0,0,0,0)'); shade.addColorStop(1, 'rgba(2,6,14,.25)');
-  ctx.fillStyle = shade; ctx.fillRect(-R, -R, 2 * R, 2 * R); ctx.restore();
+  ctx.fillStyle = shade; ctx.fillRect(-R, -R, 2 * R, 2 * R);
+  if (following) for (const [path, name, colour] of [[STORM.real, 'ERA5', '#ffffff'], [STORM.forecast, 'GraphCast', '#f3d35b']]) {
+    const place = ([, lat, lon]) => { const [x, y, z] = unit(lon, lat); return [(a * x + c * z) * R, -(d * x + e * y + f * z) * R]; };
+    const now = place(stormAt(path, time)), dashed = name === 'GraphCast';
+    const other = place(stormAt(dashed ? STORM.real : STORM.forecast, time)), left = now[0] < other[0];
+    ctx.beginPath();
+    path.filter(p => p[0] <= time).forEach((p, i) => ctx[i ? 'lineTo' : 'moveTo'](...place(p)));
+    ctx.lineTo(...now);
+    ctx.strokeStyle = colour; ctx.lineWidth = 2.5; ctx.setLineDash(dashed ? [6, 5] : []); ctx.stroke(); ctx.setLineDash([]);
+    ctx.beginPath(); ctx.arc(...now, 7, 0, 7); ctx.fillStyle = colour; ctx.fill();
+    ctx.lineWidth = 2; ctx.strokeStyle = '#07111d'; ctx.stroke();
+    ctx.font = '600 15px "Segoe UI",system-ui,sans-serif'; ctx.textAlign = left ? 'right' : 'left'; ctx.lineWidth = 4;
+    ctx.strokeText(name, now[0] + (left ? -14 : 14), now[1] + 5); ctx.fillText(name, now[0] + (left ? -14 : 14), now[1] + 5);
+  }
+  ctx.restore();
 }
 
 const ordinal = n => n + (n % 10 === 1 && n !== 11 ? 'st' : n % 10 === 2 && n !== 12 ? 'nd' : n % 10 === 3 && n !== 13 ? 'rd' : 'th');
@@ -223,12 +322,17 @@ function labels() {
   const hours = time * 6, when = new Date(Date.parse(DATA.start) + Math.floor(hours) * 36e5), k = Math.min(time | 0, LAST - 1);
   const err = DATA.error[k] + (DATA.error[k + 1] - DATA.error[k]) * (time - k);
   $('when').textContent = `${ordinal(when.getUTCDate())} of January, ${String(when.getUTCHours()).padStart(2, '0')}:00 UTC`;
-  $('lead').textContent = note || (hours < 1 ? 'Real starting weather' : shown === 'era5' ? `Real wind, ${Math.floor(hours)} hour${hours < 2 ? '' : 's'} after the start` : `${Math.floor(hours)} hour${hours < 2 ? '' : 's'} ahead, typical error ${err.toFixed(1)} m/s`);
+  const ahead = `${Math.floor(hours)} hour${hours < 2 ? '' : 's'}`;
+  $('lead').textContent = note || (hours < 1 ? 'ERA5 initial state'
+    : shown === 'era5' ? `ERA5, ${ahead} after the start`
+    : shown === 'error' ? `Forecast minus ERA5 at ${ahead}`
+    : `Lead time ${ahead}, RMSE ${err.toFixed(1)} m/s`);
   $('time').value = time;
   $('time').setAttribute('aria-valuetext', `${Math.floor(hours)} hours ahead`);
   $('play').textContent = playing ? 'Pause' : 'Play';
   const w = pointer && !dragging && windAt(pointer);
-  $('probe').textContent = !w ? 'Drag to turn the globe. Point at it or tap it to read the wind.' : `${Math.abs(w.lat).toFixed(0)}°${w.lat < 0 ? 'S' : 'N'} ${Math.abs(w.lon).toFixed(0)}°${w.lon < 0 ? 'W' : 'E'}: ${w.speed.toFixed(1)} m/s from the ${w.from}`;
+  const low = path => Math.round(stormAt(path, time)[3]);
+  $('probe').textContent = following ? `Central pressure: GraphCast ${low(STORM.forecast)} hPa, ERA5 ${low(STORM.real)} hPa.` : !w ? 'Drag to rotate. Hover or tap for wind speed.' : `${Math.abs(w.lat).toFixed(0)}°${w.lat < 0 ? 'S' : 'N'} ${Math.abs(w.lon).toFixed(0)}°${w.lon < 0 ? 'W' : 'E'}: ${shown === 'error' ? `error ${w.speed.toFixed(1)} m/s` : `${w.speed.toFixed(1)} m/s from the ${w.from}`}`;
 }
 function windAt([X, Y]) {
   const x = (X - W / 2) / R, y = (H / 2 - Y) / R;
@@ -245,37 +349,56 @@ const turn = (dx, dy) => { lon0 = (lon0 + dx) % 360; lat0 = Math.max(-85, Math.m
 canvas.onpointerdown = e => { dragging = pointer = at(e); canvas.setPointerCapture(e.pointerId); };
 canvas.onpointermove = e => {
   pointer = at(e);
-  if (dragging) { turn(-(pointer[0] - dragging[0]) / R / RAD, (pointer[1] - dragging[1]) / R / RAD); dragging = pointer; }
+  if (dragging) { stopFollowing(); turn(-(pointer[0] - dragging[0]) / R / RAD, (pointer[1] - dragging[1]) / R / RAD); dragging = pointer; }
 };
 canvas.onpointerup = canvas.onpointercancel = () => { dragging = null; };
 canvas.onpointerleave = e => { if (e.pointerType === 'mouse') pointer = null; };   // a tap keeps its reading
 canvas.onkeydown = e => {
   const step = { ArrowLeft: [-6, 0], ArrowRight: [6, 0], ArrowUp: [0, 6], ArrowDown: [0, -6] }[e.key];
-  if (step) { e.preventDefault(); turn(...step); }
+  if (step) { e.preventDefault(); stopFollowing(); turn(...step); }
 };
-$('time').oninput = e => { time = +e.target.value; if (still) settle(); };
-// The real wind is another 7 MB, so it is fetched the first time someone asks for it.
-let fetching = false;
-const picked = () => document.querySelector('#source :checked').value;
-function show() {
-  note = '';
-  if (sets[picked()]) { shown = picked(); blended = -1; if (still) settle(); return; }
-  note = 'Loading the real wind…';
-  if (fetching) return;
-  fetching = true;
+$('time').oninput = e => { time = +e.target.value; if (time < STORM_FROM || time > STORM_TO) stopFollowing(); if (still) settle(); };
+// ERA5 wind (7 MB) and the pressure (2 MB) are fetched the first time someone asks for them.
+const loads = {};
+const load = src => loads[src] ??= new Promise((done, fail) => {
   const s = document.createElement('script');
-  s.src = 'wind-era5.js';
-  s.onload = () => { sets.era5 = unpack(DATA.era5); show(); };
-  s.onerror = () => {
-    fetching = false; s.remove();
-    if (picked() === 'forecast') return;
-    document.querySelector('#source [value=forecast]').checked = true;
-    note = 'The real wind did not load. Still showing the forecast.';
-  };
+  s.src = src;
+  s.onload = done;
+  s.onerror = () => { delete loads[src]; s.remove(); fail(); };
   document.head.append(s);
+});
+const picked = () => document.querySelector('#source :checked').value;
+async function show() {
+  note = '';
+  if (picked() !== 'forecast' && !sets.era5) {
+    note = 'Loading ERA5…';
+    try { await load('wind-era5.js'); sets.era5 ??= unpack(DATA.era5); note = ''; }
+    catch {
+      if (picked() === 'forecast') return;
+      document.querySelector('#source [value=forecast]').checked = true;
+      note = 'ERA5 did not load. Showing the forecast.';
+    }
+  }
+  shown = picked(); blended = -1; paintRamp();
+  if (still) settle();
 }
+async function showIsobars() {
+  if (!$('isobars').checked || sets.pressure) return;
+  try {
+    await load('pressure.js');
+    sets.pressure ??= Object.fromEntries(Object.entries(DATA.pressure).map(([k, v]) => [k, Uint8Array.from(atob(v), c => c.charCodeAt(0))]));
+  } catch { $('isobars').checked = false; note = 'Pressure lines did not load.'; }
+}
+$('isobars').onchange = () => { note = ''; showIsobars(); };
+function stopFollowing() { following = false; $('follow').setAttribute('aria-pressed', false); }
+$('follow').onclick = () => {
+  if (following) return stopFollowing();
+  following = true; $('follow').setAttribute('aria-pressed', true);
+  time = STORM_FROM; playing = !still;
+  if (still) { time = (STORM_FROM + STORM_TO) / 2 | 0; settle(); }
+};
 $('source').onchange = show;
-$('play').onclick = () => { playing = !playing; if (playing && time >= LAST) time = 0; };
+$('play').onclick = () => { playing = !playing; if (playing && following && time >= STORM_TO) time = STORM_FROM; if (playing && time >= LAST) time = 0; };
 
 // With reduced motion, draw finished trails for the current time instead of animating them.
 function settle() {
@@ -294,9 +417,13 @@ function frame(now) {
   before = now;
   if (playing) {
     time = Math.min(LAST, time + dt * HOURS_PER_SEC / 6);
+    if (following && time >= STORM_TO) { time = STORM_TO; playing = false; }
     if (time >= LAST) playing = false;
-    if (!still && !pointer && now - lastTouch > 3000) lon0 += dt * 3;   // slow spin until someone takes over
+    if (!still && !following && !pointer && now - lastTouch > 3000) lon0 += dt * 3;   // slow spin until someone takes over
   }
+  const ease = still ? 1 : .08;
+  if (following) { const [, lat, lon] = stormAt(STORM.real, time); lon0 += (((lon - lon0) % 360 + 540) % 360 - 180) * ease; lat0 += (lat - lat0) * ease; }
+  zoom += ((following ? 2.4 : 1) - zoom) * ease;
   if (!still || playing) { blend(); moveParticles(dt); }
   draw(); labels();
   requestAnimationFrame(frame);

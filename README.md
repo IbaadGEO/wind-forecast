@@ -2,72 +2,171 @@
 
 # Ten days of wind
 
-[Open the live globe](https://ibaadgeo.github.io/wind-forecast/) · [Results](#results) · [Run it](#run-it) · [Sources](#sources)
+**GraphCast wind forecasts for 2022, verified against ERA5, ECMWF HRES and 1,159 weather stations**
 
-<a href="https://ibaadgeo.github.io/wind-forecast/"><img src="docs/globe.png" width="820" alt="Globe centred on the Atlantic showing the wind forecast five days ahead. Colour shows wind speed and white trails show direction, with a strong storm between Greenland and Iceland."></a>
+[![Live globe](https://img.shields.io/badge/live_globe-ibaadgeo.github.io-1971c2?style=flat-square)](https://ibaadgeo.github.io/wind-forecast/) ![Data: public and cited](https://img.shields.io/badge/data-public_%26_cited-2f9e44?style=flat-square) [![Code: MIT](https://img.shields.io/badge/code-MIT-868e96?style=flat-square)](LICENSE)
+
+<a href="https://ibaadgeo.github.io/wind-forecast/"><img src="docs/media/storm.webp" width="820" alt="Two globes over the North Atlantic, 3rd to 7th of January 2022. Left: GraphCast 10 m wind. Right: ERA5. Both show the storm track from the US coast to the sea between Greenland and Iceland."></a>
+
+<sub>Atlantic storm of January 2022. Left: GraphCast, started at 00 UTC on the 1st. Right: ERA5.</sub>
+
+| **17** | **10&nbsp;days** | **5** | **1,159** |
+|:---:|:---:|:---:|:---:|
+| forecasts | maximum lead time | storm forecasts | weather stations |
+
+**[Open the live globe](https://ibaadgeo.github.io/wind-forecast/)** · [Storm](#january-2022-storm) · [Forecast skill](#forecast-skill) · [Strong wind](#strong-wind) · [Stations](#weather-stations) · [Method](#method) · [References](#references)
 
 <sub>By [Ibaad Sidik](https://github.com/IbaadGEO)</sub>
 
 </div>
 
-How far ahead can a trained AI model forecast the wind before it drifts from what really happened?
+I ran GraphCast_small, the 1° version of Google DeepMind's machine learning weather model (Lam et al., 2023), from 17 start dates in 2022 and scored its 10 m wind against ERA5 reanalysis. ECMWF's physics-based forecast, HRES, was scored in the same way for comparison.
 
-I ran Google DeepMind's GraphCast from the weather at 00:00 and 06:00 UTC on the 1st of January 2022. It predicts the next 6 hours, then takes its own prediction as input, 40 times over. I compared each step with the real ERA5 wind and drew both on a globe you can turn, with a switch between the forecast and the real wind. I used DeepMind's trained weights and did no training myself.
+## Main results
 
-## Results
+- GraphCast had a lower wind RMSE than HRES in all 12 monthly forecasts up to day 5: 0.88 against 1.20 m/s at day 1 and 2.44 against 2.96 m/s at day 5.
+- GraphCast was more accurate than climatology for 8 days, and HRES for 7.
+- For the storm of January 2022, forecasts started up to three days ahead matched the minimum pressure to within 3 hPa and the position to about 50 km.
+- Peak storm wind was too low from every start date: 26 to 29 m/s, against 33 m/s in ERA5 and 46 m/s in the ECMWF analysis.
+- The area with gale-force wind was 38% smaller than in ERA5.
 
-RMSE per wind component:
+## January 2022 storm
 
-| Days ahead | GraphCast | Assume no change |
-|:---:|:---:|:---:|
-| 1 | 0.92 m/s | 4.16 m/s |
-| 3 | 1.61 m/s | 5.34 m/s |
-| 5 | 2.37 m/s | 5.54 m/s |
-| 7 | 3.59 m/s | 5.54 m/s |
-| 10 | 4.43 m/s | 6.08 m/s |
+The storm formed near the US Gulf coast on the 3rd of January 2022. Its central pressure fell 42 hPa in 24 hours on the 4th and 5th, and reached a minimum of 932 hPa between Greenland and Iceland at 06 UTC on the 6th. GraphCast and HRES forecasts were compared for start dates from the 1st to the 5th.
 
-By day 10 the forecast wind is also too calm: the average over grid points is 5.5 m/s, against 6.0 m/s in ERA5.
+<img src="docs/storm.png" alt="Central pressure and maximum wind of the storm in GraphCast and HRES, by start date. Both approach the ERA5 pressure minimum of 932 hPa. GraphCast maximum wind stays below 29 m/s; HRES reaches 35 to 51 m/s.">
 
-![Line chart: GraphCast wind error rises from 0.9 m/s after 1 day to 4.4 m/s after 10 days, staying below the error from assuming no change, which ends at 6.1 m/s.](docs/wind_error.png)
+| Start date | GraphCast pressure | Track error | Peak wind | HRES pressure | Track error | Peak wind |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|
+| 1st of January | 943 hPa | 485&nbsp;km | 26 m/s | 933 hPa | 280&nbsp;km | 35 m/s |
+| 2nd | 941 hPa | <100&nbsp;km | 27 m/s | 929 hPa | 209&nbsp;km | 44 m/s |
+| 3rd | 935 hPa | <100&nbsp;km | 27 m/s | 926 hPa | 190&nbsp;km | 51 m/s |
+| 4th | 932 hPa | <100&nbsp;km | 29 m/s | 928 hPa | <100&nbsp;km | 48 m/s |
+| 5th | 932 hPa | <100&nbsp;km | 28 m/s | 931 hPa | <100&nbsp;km | 47 m/s |
+| **ERA5** | **932 hPa** | | **33 m/s** | **932 hPa** | | **33 m/s** |
+| **ECMWF analysis** | **932 hPa** | | **46 m/s** | **932 hPa** | | **46 m/s** |
 
-- **What the model sees.** Two real time steps, plus sunlight and calendar values that are known in advance. The slots for future weather are filled with NaN.
-- **Error** is the RMSE per wind component (east-west and north-south, pooled) at 10 m, weighted by grid-cell area. It counts wrong direction as well as wrong speed. The error of the full wind arrow is about 1.4 times larger.
-- **"Assume no change"** keeps the starting wind for all 10 days.
-- **One forecast.** This is a single start date, so it shows how error grows in this case, not the model's average skill.
-- **Trails** on the globe run 4 times faster than real wind would at that playback speed. Wind is blended between the 6-hour steps.
+<sub>Pressure and track error at 06 UTC on the 6th. Peak wind is the maximum within 700 km of the storm centre, 3rd to 7th of January. Grid spacing is about 100 km.</sub>
+
+ERA5 and the ECMWF analysis agree on central pressure to within 2 hPa and differ by 13 m/s on peak wind. GraphCast is below both.
+
+Charlton-Perez et al. (2024) reported the same result for Storm Ciarán: machine learning models reproduced the minimum pressure and underestimated the peak wind. Dacre et al. (2026) found low peak winds in all seven machine learning models they tested, over more than 1,000 cyclones.
+
+## Forecast skill
+
+Twelve 10-day forecasts were started at 00 UTC on the 15th of each month in 2022. GraphCast_small was trained on 1979 to 2015, so 2022 is outside its training period.
+
+<img src="docs/wind_error.png" alt="Global 10 m wind RMSE by lead time. GraphCast rises from 0.9 m/s at day 1 to 4.5 at day 10, HRES from 1.2 to 4.7. Climatology is near 4 and persistence levels off near 5.5.">
+
+| Lead time (days) | GraphCast | HRES | Climatology | Persistence |
+|:---:|:---:|:---:|:---:|:---:|
+| 1 | **0.88** | 1.20 | 4.02 | 4.42 |
+| 3 | **1.54** | 1.91 | 4.00 | 5.46 |
+| 5 | **2.44** | 2.96 | 3.96 | 5.60 |
+| 7 | **3.36** | 3.79 | 3.94 | 5.52 |
+| 10 | 4.51 | 4.68 | **3.89** | 5.52 |
+
+<sub>RMSE per wind component (m/s) against ERA5, the root mean square error of the east-west and north-south wind, weighted by area. Lowest in bold. Shading in the chart is the range of the 12 forecasts. Climatology is the ERA5 mean for 1990 to 2019 at that hour and day of year. Persistence holds the initial wind constant.</sub>
+
+GraphCast's RMSE was 27% below HRES at day 1, 18% at day 5 and 4% at day 10. Two parts of the setup favour GraphCast. ERA5 initial states at 00 UTC include observations up to 9 hours later, against 3 hours for HRES, which is worth up to 5% of RMSE (Rasp et al., 2024) and could account for the whole difference at day 10. Scoring at single grid points also penalises HRES for small displacements of fine detail. Verifying HRES against ECMWF's own analysis barely changes its RMSE (1.14 m/s at day 1, 2.99 m/s at day 5).
+
+<img src="docs/regions.png" alt="Wind RMSE by region. At day 10 it reaches about 2 m/s in the tropics, 5 m/s in the northern mid-latitudes and 7 m/s in the southern mid-latitudes.">
+
+RMSE grew fastest in the southern mid-latitudes, reaching 6.6 m/s at day 10. In the tropics GraphCast remained below climatology at day 10 (2.08 against 2.16 m/s).
+
+## Strong wind
+
+<img src="docs/gales.png" alt="Percentage of the globe with wind of 17.2 m/s or more. ERA5, HRES and the ECMWF analysis stay between 0.65 and 0.9. GraphCast falls from 0.77 to 0.33 by day 10.">
+
+Averaged over the 10 days, wind of 17.2 m/s or more (gale force) covered 0.43% of the globe in GraphCast and 0.70% in ERA5. The deficit was 17% on day 1 and 50% on day 10. HRES covered 0.77%, against 0.81% in the ECMWF analysis.
+
+GraphCast is trained on mean squared error, which favours smooth fields where the forecast is uncertain. Bonavita (2024) documents the same smoothing in machine learning weather models, and Zhang et al. (2026) found that physics-based models remain more accurate for record-breaking extremes.
+
+## Weather stations
+
+ERA5 is a model constrained by observations, so the forecasts were also compared with wind speed measured at 1,159 NOAA stations.
+
+<img src="docs/stations.png" alt="Left: wind speed RMSE at stations, rising from about 2.2 to 3 m/s for both forecasts, with GraphCast slightly lower. Right: bias for reports of 10 m/s or more, about -3 m/s in ERA5 and -6 m/s or more in both forecasts at day 10.">
+
+GraphCast had a lower RMSE than HRES at every lead time, by 0.12 m/s at day 1 and 0.05 m/s at day 10. At day 1 it matched ERA5 (2.18 m/s). For station reports of 10 m/s or more, ERA5 was about 3 m/s too low on average. By day 10 the bias was -6.5 m/s in GraphCast and -6.0 m/s in HRES.
+
+## Method
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/media/method-dark.svg">
+  <img src="docs/media/method.svg" alt="Workflow: ERA5 initial state at two times, GraphCast_small stepped 6 hours at a time, 17 start dates up to 10 days, baselines of HRES, climatology and persistence, verification against ERA5 and 1,159 weather stations.">
+</picture>
+
+GraphCast_small takes the weather at two times 6 hours apart and predicts the next 6 hours. Each output becomes the next input, for up to 40 steps. No observations enter after the initial state. Sampling, storm tracking, station selection and limitations are in [METHODS.md](METHODS.md).
+
+| Item | Status | Source |
+|---|---|---|
+| Station wind | Observed | NOAA Integrated Surface Database |
+| ERA5 wind and pressure | Reanalysis | Hersbach et al. (2020) |
+| ECMWF analysis | Analysis | ECMWF, via Rasp et al. (2024) |
+| GraphCast forecasts | Modelled for this project | Weights from Lam et al. (2023) |
+| HRES forecasts | Modelled by ECMWF | ECMWF, via Rasp et al. (2024) |
+| RMSE, storm track, gale area, station scores | Calculated for this project | [`evaluate.py`](evaluate.py) |
+
+## Live globe
+
+The [globe](https://ibaadgeo.github.io/wind-forecast/) shows the forecast started on the 1st of January, ERA5, or the difference between them, in 6-hour steps to day 10. It includes the storm track, pressure lines every 8 hPa and wind speed at any point. It is written in plain JavaScript and canvas.
 
 ## Run it
 
-You need [uv](https://docs.astral.sh/uv/), about 1.1 GB for the data and about 5 GB of free memory. No GPU is needed.
+Requires [uv](https://docs.astral.sh/uv/), about 3 GB of disk space and 5 GB of free memory. Runs on a CPU.
 
-```
+```bash
 uv venv --python 3.11 .venv
 uv pip install --python .venv -r requirements.txt
 ```
 
-Put these in a new `data/` folder, from the public [dm_graphcast bucket](https://console.cloud.google.com/storage/browser/dm_graphcast/graphcast):
+With the environment's Python:
 
-| File in the bucket | Save as |
-|---|---|
-| `params/GraphCast_small - ERA5 1979-2015 - resolution 1.0 - ...npz` | `graphcast_small.npz` |
-| `stats/diffs_stddev_by_level.nc`, `mean_by_level.nc`, `stddev_by_level.nc` | same names |
-| `dataset/source-era5_date-2022-01-01_res-1.0_levels-13_steps-40.nc` | `era5_2022-01-01_steps-40.nc` |
-| [Natural Earth land, 1:110m](https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/land-110m.json) | `land-110m.json` |
-
-Then, with the environment's Python:
-
-```
-python forecast.py       # about 15 minutes on a desktop CPU
-python evaluate.py       # error by lead time: results/wind_error.csv, docs/wind_error.png
-python export_globe.py   # docs/wind-data.js, docs/wind-era5.js
+```bash
+python fetch.py          # model weights, ERA5, HRES and station data
+python forecast.py       # 17 forecasts, about 13 minutes per 10-day forecast
+python evaluate.py       # scores, written to results/
+python charts.py         # charts, written to docs/
+python export_globe.py   # globe data, written to docs/
+python test_wind.py      # checks on synthetic fields
 ```
 
 Open `docs/index.html` in a browser.
 
-## Sources
+## References
 
-Model and weights: [GraphCast](https://github.com/google-deepmind/graphcast) by Google DeepMind, from [Lam et al., Learning skillful medium-range global weather forecasting](https://arxiv.org/abs/2212.12794). Weather: [ERA5](https://www.ecmwf.int/en/forecasts/dataset/ecmwf-reanalysis-v5), as supplied with GraphCast. Coastlines: [Natural Earth](https://www.naturalearthdata.com/). Globe inspired by [earth.nullschool.net](https://earth.nullschool.net/).
+<details>
+<summary><b>14 sources</b>: papers, data and code</summary>
+
+**Papers**
+
+- Bonavita, M. (2024) 'On some limitations of current machine learning weather prediction models', *Geophysical Research Letters*, 51(12), e2023GL107377. doi:10.1029/2023GL107377.
+- Charlton-Perez, A.J. et al. (2024) 'Do AI models produce better weather forecasts than physics-based models? A quantitative evaluation case study of Storm Ciarán', *npj Climate and Atmospheric Science*, 7, 93. doi:10.1038/s41612-024-00638-w.
+- Dacre, H.F. et al. (2026) 'Northern Hemisphere midlatitude cyclone intensity biases in machine learning weather prediction models', *Bulletin of the American Meteorological Society*, 107(1), pp. E208–E221. doi:10.1175/BAMS-D-25-0129.1.
+- Hersbach, H. et al. (2020) 'The ERA5 global reanalysis', *Quarterly Journal of the Royal Meteorological Society*, 146(730), pp. 1999–2049. doi:10.1002/qj.3803.
+- Lam, R. et al. (2023) 'Learning skillful medium-range global weather forecasting', *Science*, 382(6677), pp. 1416–1421. doi:10.1126/science.adi2336.
+- Rasp, S. et al. (2024) 'WeatherBench 2: a benchmark for the next generation of data-driven global weather models', *Journal of Advances in Modeling Earth Systems*, 16(6), e2023MS004019. doi:10.1029/2023MS004019.
+- Zhang, Z. et al. (2026) 'Physics-based models outperform AI weather forecasts of record-breaking extremes', *Science Advances*, 12(18), eaec1433. doi:10.1126/sciadv.aec1433.
+
+**Data and code**
+
+- Copernicus Climate Change Service. *ERA5* and its 1990 to 2019 climatology, via WeatherBench 2.
+- ECMWF. *HRES forecasts and analysis, 2022*, via WeatherBench 2.
+- Google DeepMind. *GraphCast*, code v0.1.1. Available at: https://github.com/google-deepmind/graphcast.
+- Google DeepMind. *GraphCast_small*, trained weights and normalisation statistics.
+- Natural Earth. *1:110m land*. Available at: https://www.naturalearthdata.com/.
+- NOAA National Centers for Environmental Information. *Integrated Surface Database Lite, 2022*.
+- Beccario, C. *earth.nullschool.net*, inspiration for the globe. Available at: https://earth.nullschool.net/.
+
+Versions and licences are in [sources.csv](sources.csv).
+
+</details>
+
+## Notices
+
+This is a learning project. Contains modified Copernicus Climate Change Service information 2022. Neither the European Commission nor ECMWF is responsible for any use that may be made of it. HRES forecasts © ECMWF.
 
 ## Licence
 
-© 2026 [Ibaad Sidik](https://github.com/IbaadGEO). The code is available under the [MIT licence](LICENSE). The forecast in `docs/wind-data.js` was made with GraphCast weights and ERA5 data, and `docs/wind-era5.js` is ERA5 wind. Both sources are under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Natural Earth coastlines are in the public domain.
+© 2026 [Ibaad Sidik](https://github.com/IbaadGEO). Code: [MIT](LICENSE). Model weights and data keep their owners' terms, listed per file in [DATA-LICENCES.md](DATA-LICENCES.md).
